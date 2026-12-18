@@ -1,5 +1,5 @@
 ---
-fase: fase7
+fase: fase11
 ---
 # Estado del proyecto — logsayer
 
@@ -11,6 +11,8 @@ fase: fase7
 HU-18) fue la última con diseño escrito y superficie sin implementar; cerró el
 ciclo. La 10 (frontmatter extendido) sigue desplazada a propósito: solo entra si
 duele.
+
+- **Fase 11 (en curso, planificación/ejecución gradual):** Continuidad y observabilidad. Plan: `docs/03_process/plan_fase11_continuidad_observabilidad.md`. Próxima acción: HU-BENCH (método y baseline). Avance: D-07 cerrado con veredictos de la Decidora en sesión separada (HU-17/HU-18 `cumple` en `audit_2026-10-02.md`), contador reseteado a 0; DOC-01 y registro D42-D49 aplicados y confirmados.
 
 - **Versión:** 0.9.0 publicada en PyPI el 2026-10-07 por el job de CI con
   **Trusted Publishing (OIDC)** (tag `v0.9.0` en `0e98fd4`, run `37656894490`):
@@ -33,9 +35,7 @@ duele.
 
 Pendientes, en orden:
 
-1. **D-07** — fila sin cerrar de HU-17 en el reporte del 2026-10-02
-   (`auditoria_completa` avisa: HU-17 y HU-18 sin veredicto); resolver con
-   `audit run --hu HU-17` y `--hu HU-18` + veredicto de la Decidora.
+1. **Fase 11** — HU-BENCH (método y baseline), según plan.
 2. Fase 10 (frontmatter extendido) — desplazada, solo si duele.
 
 La cola vive en `inbox/feedback_deudas_auditoria.md` y `inbox/feedback_README.md`.
@@ -91,7 +91,7 @@ La cola vive en `inbox/feedback_deudas_auditoria.md` y `inbox/feedback_README.md
 
 ## HUs cerradas desde la última auditoría
 
-2
+0
 
 Auditoría del **2026-10-02** aprobada y contador reseteado a 0 (venían 3 HUs
 desde el 2026-09-29: HU-14, HU-15 y HU-16). Desde el reset cerraron **HU-17**, el

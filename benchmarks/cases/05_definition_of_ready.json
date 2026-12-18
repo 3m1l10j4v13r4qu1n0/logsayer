@@ -1,0 +1,10 @@
+{
+  "id": "definition-of-ready",
+  "question": "¿Qué condición debe cumplir una HU para arrancar?",
+  "query": "definition of ready",
+  "limit": 5,
+  "gold": ["03_process/definition-of-ready.md"],
+  "note": "Referencia humana: contrato de entrada de trabajo del marco (Capa 5).",
+  "gold_reviewed_by": null,
+  "gold_reviewed_at": null
+}

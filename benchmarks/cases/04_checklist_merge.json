@@ -1,0 +1,10 @@
+{
+  "id": "checklist-merge",
+  "question": "¿Qué checklist se aplica antes de integrar una rama?",
+  "query": "merge checklist",
+  "limit": 5,
+  "gold": ["03_process/merge-checklist.md"],
+  "note": "Referencia humana: proceso de merge del repo; no compite con las reglas globales de git.",
+  "gold_reviewed_by": null,
+  "gold_reviewed_at": null
+}

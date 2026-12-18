@@ -1,0 +1,10 @@
+{
+  "id": "bitacora-fase7",
+  "question": "¿Qué se decidió cuando se cerraron los presets de proyecto?",
+  "query": "logbook fase7",
+  "limit": 5,
+  "gold": ["logbooks/logbook_fase7_01.md"],
+  "note": "Referencia humana: la bitácora de fase 7 registra D30/D31 y el contraste con el código real.",
+  "gold_reviewed_by": null,
+  "gold_reviewed_at": null
+}

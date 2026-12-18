@@ -1,0 +1,10 @@
+{
+  "id": "auditoria-2026-10-02",
+  "question": "¿Qué veredictos selló la auditoría del 2026-10-02?",
+  "query": "audit 2026-10-02",
+  "limit": 5,
+  "gold": ["06_audits/audit_2026-10-02.md"],
+  "note": "Referencia humana: el reporte con fecha, no el prompt ni las otras pasadas.",
+  "gold_reviewed_by": null,
+  "gold_reviewed_at": null
+}

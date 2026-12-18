@@ -12,7 +12,7 @@ HU-18) fue la última con diseño escrito y superficie sin implementar; cerró e
 ciclo. La 10 (frontmatter extendido) sigue desplazada a propósito: solo entra si
 duele.
 
-- **Fase 11 (en curso, planificación/ejecución gradual):** Continuidad y observabilidad. Plan: `docs/03_process/plan_fase11_continuidad_observabilidad.md`. Próxima acción: HU-BENCH (método y baseline). Avance: D-07 cerrado con veredictos de la Decidora en sesión separada (HU-17/HU-18 `cumple` en `audit_2026-10-02.md`), contador reseteado a 0; DOC-01 y registro D42-D49 aplicados y confirmados.
+- **Fase 11 (en curso, planificación/ejecución gradual):** Continuidad y observabilidad. Plan: `docs/03_process/plan_fase11_continuidad_observabilidad.md`. Próxima acción: revisión humana del gold set de HU-BENCH y, después, HU-21. Avance: D-07 cerrado con veredictos de la Decidora en sesión separada (HU-17/HU-18 `cumple` en `audit_2026-10-02.md`), contador reseteado a 0; DOC-01 y registro D42-D49 aplicados y confirmados; HU-BENCH tiene método (`benchmarks/README.md`), harness externo, 9 casos y baseline `benchmarks/reports/baseline_0.9.0_1f94556.{json,md}` (CLI 0.9.0, commit 1f94556). El gold set está propuesto pero sin revisar: los 9 casos siguen con `gold_reviewed_by: null`, así que la HU no se marca cerrada.
 - **Snapshot actualizado (2026-12-21):** correcciones de redacción autorizadas por el responsable humano en D40/D41 y en las filas HU-17/HU-18 del reporte del 2026-10-02; sin cambio de veredictos.
 
 - **Versión:** 0.9.0 publicada en PyPI el 2026-10-07 por el job de CI con
@@ -36,7 +36,8 @@ duele.
 
 Pendientes, en orden:
 
-1. **Fase 11** — HU-BENCH (método y baseline), según plan.
+1. **Fase 11** — revisar el gold set de HU-BENCH en `benchmarks/cases/*.json` y
+   cerrar la HU; después HU-21, según plan.
 2. Fase 10 (frontmatter extendido) — desplazada, solo si duele.
 
 Las deudas D-01 a D-13 están cerradas según la documentación versionada. La cola local de feedback conserva una referencia histórica de D-07 bajo «Deudas abiertas», pendiente de actualizar. No quedan deudas abiertas vigentes en docs (revisión: 2026-12-21).

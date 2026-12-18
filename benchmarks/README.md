@@ -1,0 +1,95 @@
+# Benchmark — método y baseline de logsayer
+
+Medidor externo del CLI. No es código del framework: vive en `benchmarks/`,
+usa solo la biblioteca estándar de Python, **no importa** `src/logsayer/*` y no
+modifica el proyecto bajo prueba. Invoca `logsayer` por subprocess y lee
+archivos con `utf-8`.
+
+Objetivo: dejar una línea de base antes de rotar `docs/project_state.md`
+(HU-19) y poder repetir las mismas tareas contra otras versiones del CLI.
+
+## Cómo correrlo
+
+```bash
+python benchmarks/bench.py
+python benchmarks/bench.py --project /otro/proyecto --cli /otro/venv/bin/logsayer
+python benchmarks/bench.py --date 2026-12-18 --force
+python benchmarks/bench.py --cli-version 0.9.0
+```
+
+`--cli-version` es opcional: declara la versión del ejecutable cuando no se
+puede consultar desde el propio CLI (que no expone `--version`).
+
+Por default mide este repo con el `logsayer` del PATH (o `.venv/bin/logsayer`).
+Los reportes salen en `benchmarks/reports/baseline_<version>_<commit>.json` y
+`.md`. Si el nombre ya existe, el comando se niega a sobrescribirlo: los
+reportes son inmutables y se identifican por versión y commit. `--force` es la
+salida explícita para repetir una medición.
+
+## Método v1
+
+1. **Contexto inicial.** La variante `base` son exactamente dos archivos:
+   `AGENTS.md` y `docs/project_state.md`. La variante `base+index` agrega
+   `docs/00_memory_index.md`. Se reporta caracteres, líneas y tokens por
+   archivo y el total por variante.
+2. **Tokens estimados.** `ceil(caracteres / 4)` sobre el contenido leído
+   (`len()` de Python, es decir puntos de código Unicode, no bytes). Es una
+   **estimación declarada**, no un tokenizer: sirve para comparar corridas con
+   el mismo método, no para afirmar cuánto consumió un agente.
+3. **Casos.** Entre 5 y 10 tareas reales en `benchmarks/cases/*.json`. Cada
+   caso declara `id`, `question`, `query` (se pasa tal cual a
+   `logsayer memory search`), `limit` y `gold`: la lista de documentos de
+   `docs/` que realmente responden la pregunta.
+4. **Gold set humano.** La referencia se elige leyendo los documentos, no con
+   el mecanismo que se evalúa. Los casos actuales son una **propuesta** con
+   `gold_reviewed_by: null`; antes de cerrar HU-BENCH una persona revisa cada
+   `gold` y completa `gold_reviewed_by` y `gold_reviewed_at` con la fecha de
+   revisión. El reporte declara `estado_gold` y el resumen cuenta cuántos
+   casos quedaron revisados.
+5. **Recuperación.** Para cada caso se ejecuta
+   `logsayer memory search <query> --limit <limit>` y se parsean las rutas de
+   las filas numeradas. Se mide `recall` (gold recuperado / gold), `precision`
+   (gold recuperado / resultados devueltos) y `tokens_recuperados` (suma de la
+   estimación por documento devuelto que exista en disco).
+6. **Ruido.** Se ejecutan `logsayer check` y `logsayer process check`; se
+   cuentan `ok`, `warn` y `fail` según la marca de cada línea. Se llama
+   "accionables" a `warn` + `fail` porque su detalle propone una acción. El
+   benchmark **no** juzga si el aviso es correcto.
+7. **Actualización.** Se mide el diff `HEAD~1..HEAD` sobre `AGENTS.md` y
+   `docs/`: líneas y tokens estimados cambiados. Es cambio de archivo, no
+   tokens gastados por quien escribió.
+8. **Metadata.** Cada reporte guarda versión de `pyproject.toml` y de
+   `__version__` (y si están sincronizadas), commit del framework, commit del
+   proyecto, fecha de corrida, ruta y versión declarada del CLI, método y estado
+   del gold set.
+
+## Reproducibilidad y comparación
+
+- El JSON se escribe con claves ordenadas, indentación fija y sin escapes
+  ASCII: dos corridas con el mismo `--date`, el mismo commit y el mismo CLI
+  producen bytes idénticos.
+- La fecha se toma del sistema pero se puede fijar con `--date`; es el único
+  valor con fecha de corrida y vive en metadata, no mezclado con las métricas.
+- Para comparar versiones se mantienen fijos los casos y el commit del
+  proyecto bajo prueba, y se cambia solo `--cli`. Si el índice está viejo,
+  regenerarlo con `logsayer memory index` **antes** de la corrida y declararlo
+  en la bitácora: el benchmark no regenera nada por sí mismo.
+- Cada versión del método se nombra (`#metodo-v1`); un cambio de método es una
+  corrida nueva, no una reinterpretación de los reportes viejos.
+
+## Límites
+
+- Los tokens estimados no son consumo real; si algún agente expone su consumo,
+  se registra como métrica separada.
+- El tamaño de lo recuperado no mide calidad del contexto, y la precisión contra
+  un gold set humano no mide utilidad.
+- La cantidad de avisos no dice si son correctos; `warn` no bloquea (D7).
+- Este baseline es evidencia para D42: si el índice y `memory search` no
+  recuperan lo que una persona marcó como necesario, recién ahí se evalúan
+  índices derivados (por ejemplo SQLite) detrás de la misma interfaz.
+
+## Estado
+
+Baseline sellado sobre `0.9.0`: ver `reports/` y la bitácora de fase 11.
+El gold set queda pendiente de revisión humana hasta que se completen los
+campos `gold_reviewed_by` / `gold_reviewed_at` en `cases/*.json`.

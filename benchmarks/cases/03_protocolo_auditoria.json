@@ -1,0 +1,10 @@
+{
+  "id": "protocolo-auditoria",
+  "question": "¿Cómo se calcula el alcance de una auditoría y qué check lo verifica?",
+  "query": "audit protocolo coverage worklist",
+  "limit": 5,
+  "gold": ["02_technical/audit_protocol.md"],
+  "note": "Referencia humana: el protocolo fija la tabla de veredictos y `auditoria_completa` (D20).",
+  "gold_reviewed_by": null,
+  "gold_reviewed_at": null
+}

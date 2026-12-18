@@ -1,0 +1,10 @@
+{
+  "id": "memoria-arquitectura",
+  "question": "¿Dónde se decide qué indexa la memoria y cómo se ordena el retrieval?",
+  "query": "memoria retrieval",
+  "limit": 5,
+  "gold": ["02_technical/memory_architecture.md"],
+  "note": "Referencia humana: diseño de la capa transversal, D12/D13/D14.",
+  "gold_reviewed_by": null,
+  "gold_reviewed_at": null
+}

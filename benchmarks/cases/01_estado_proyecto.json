@@ -1,0 +1,10 @@
+{
+  "id": "estado-proyecto",
+  "question": "¿Dónde está la fase actual, la próxima acción y el contador de HUs?",
+  "query": "estado fase actual próxima-action",
+  "limit": 5,
+  "gold": ["project_state.md"],
+  "note": "Referencia humana: el snapshot de Capa 2 es el único que declara fase y próxima acción (D17).",
+  "gold_reviewed_by": null,
+  "gold_reviewed_at": null
+}

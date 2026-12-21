@@ -27,8 +27,8 @@ duele.
   checks de Suk, los 5 de Fremen, el frontmatter `fase:` + aviso de `log add`, el
   bloque `tags:` de `doc new`, Copilot con 8 archivos, y las fases 8 y 9 enteras)
   — y **D-11** — Trusted Publishing (OIDC), cerrada con el release 0.9.0 el mismo día.
-  El detalle vive en `inbox/feedback_deudas_auditoria.md`.
-- **Feedback de README** (`inbox/feedback_README.md`, 2026-10-05) aplicado en
+  El detalle quedó registrado en la cola local de deudas de auditoría (feedback de deudas, 2026-10-05; no versionada).
+- **Feedback de README** (feedback de README, 2026-10-05; no versionado) aplicado en
   PR #27: roadmap reordenado, disclaimer al final, quick start limpio, fila
   `audit run --hu`, candidatos de `doc route` sin el prefijo de capa repetido.
   De esa fila solo quedaba la regeneración del ejemplo, que es D-10 (cerrada).
@@ -38,7 +38,7 @@ Pendientes, en orden:
 1. **Fase 11** — HU-BENCH (método y baseline), según plan.
 2. Fase 10 (frontmatter extendido) — desplazada, solo si duele.
 
-La cola vive en `inbox/feedback_deudas_auditoria.md` y `inbox/feedback_README.md`.
+No hay deudas abiertas registradas en la cola local de feedback (revisada el 2026-12-21).
 
 > El campo `fase` del frontmatter de arriba es el identificador de la fase: es lo
 > que `logsayer log add` convierte en el nombre del logbook. Solo se acepta un

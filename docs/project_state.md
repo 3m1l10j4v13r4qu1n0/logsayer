@@ -39,7 +39,7 @@ Pendientes, en orden:
 1. **Fase 11** — HU-BENCH (método y baseline), según plan.
 2. Fase 10 (frontmatter extendido) — desplazada, solo si duele.
 
-No hay deudas abiertas registradas en la cola local de feedback (revisada el 2026-12-21).
+Las deudas D-01 a D-13 están cerradas según la documentación versionada. La cola local de feedback conserva una referencia histórica de D-07 bajo «Deudas abiertas», pendiente de actualizar. No quedan deudas abiertas vigentes en docs (revisión: 2026-12-21).
 
 > El campo `fase` del frontmatter de arriba es el identificador de la fase: es lo
 > que `logsayer log add` convierte en el nombre del logbook. Solo se acepta un

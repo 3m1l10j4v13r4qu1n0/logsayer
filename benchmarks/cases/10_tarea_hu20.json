@@ -1,0 +1,14 @@
+{
+  "id": "tarea-hu20-git-check",
+  "question": "Voy a implementar logsayer git check (HU-20): ¿qué necesito leer?",
+  "query": "D43 merge checklist git",
+  "limit": 5,
+  "gold": [
+    "03_process/plan_fase11_continuidad_observabilidad.md",
+    "02_technical/decisions.md",
+    "03_process/merge-checklist.md"
+  ],
+  "note": "Tarea real: criterios del plan, decisión D43 (solo lectura) y checklist de merge. Gold propuesto, pendiente de revisión humana.",
+  "gold_reviewed_by": null,
+  "gold_reviewed_at": null
+}

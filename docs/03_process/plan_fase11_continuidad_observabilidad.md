@@ -35,15 +35,18 @@ D-07 → DOC-01 → registro D42-D49 → HU-BENCH → HU-21 → HU-19 diseño (c
 - [ ] **HU-BENCH — Método y baseline de benchmark** (determinista/medición)
   - Depende de: D-07, DOC-01
   - Criterio de aceptación: `benchmarks/` externo al núcleo (sin imports de `src/logsayer/*`); usa CLI y lee archivos; tokens `ceil(chars/4)` declarado como estimación; contexto base `AGENTS.md + docs/project_state.md` (índices como variantes); 5-10 casos en `benchmarks/cases/*.json` con gold set humano; salida JSON+MD reproducible; baseline registra versión logsayer, commit, fecha, método.
-  - Decisiones: método documentado en `benchmarks/README.md#metodo-v1`
-  - Evidencia: 2026-12-18. Implementado `benchmarks/bench.py` (stdlib, sin imports de
-    `logsayer`), 9 casos en `benchmarks/cases/` y baseline
-    `benchmarks/reports/baseline_0.9.0_1f94556.{json,md}` sobre el commit 1f94556 con
-    CLI 0.9.0. Contexto: 6401 tokens estimados (base) y 7221 (base+índice); recall
-    medio 0.778, precisión media 0.6. Dos casos con recall 0 —`estado-proyecto` y
-    `auditoria-2026-10-02`— son evidencia para D42. Dos corridas con igual fecha y
-    CLI produjeron bytes idénticos; 4 tests nuevos, batería 272 tests + ruff + mypy +
-    `logsayer check` en verde.
+  - Decisiones: método documentado en `benchmarks/README.md#metodo-v2`
+  - Evidencia: 2026-12-21. Corrección del método: se regeneró el índice con
+    `logsayer memory index` y `logsayer process check` quedó sin el aviso
+    `indice_al_dia` **antes** de correr el baseline; el reporte guarda ese estado en
+    metadata. Se retiraron `estado-proyecto` y `stack-tecnologico` porque ambos
+    documentos ya están en el contexto base (`project_state.md` y `AGENTS.md`).
+    Quedan 9 casos, tres de ellos como tarea real con gold de 2-3 documentos
+    (`tarea-hu20-git-check`, `tarea-hu19-rotacion`, `tarea-auditoria`). El reporte
+    JSON/MD incorpora `n_solicitados`, `primera_posicion_correcta`, precisión y
+    recall; el README aclara el techo `1/N` de la precisión con gold de un solo
+    documento. Baseline regenerado en `benchmarks/reports/` (nombre con versión y
+    commit). Batería: 272 tests, ruff, mypy y `logsayer check` en verde.
   - Pendiente para cerrar: revisión humana del gold set (`gold_reviewed_by` y
     `gold_reviewed_at` siguen en `null` en los 9 casos). Implementación y baseline
     listos; la casilla se marca cuando la persona confirme las referencias.
@@ -113,3 +116,4 @@ D-07 → DOC-01 → registro D42-D49 → HU-BENCH → HU-21 → HU-19 diseño (c
 - 2026-12-21 — Se anotan en pendientes (sin implementar): regla documental sobre citas a `inbox/` y criterio de HU-21 para "cita a staging no versionado"; tarea documental aparte para derivar la evidencia de D-11.
 - 2026-12-21 — Se anotan, sin corregir, otras citas heredadas a archivos concretos de la bandeja como casos reales para HU-21: `docs/02_technical/memory_architecture.md:21` y los prompt sellados `docs/06_audits/audit_2026-09-29.prompt.md:67` y `docs/06_audits/audit_2026-10-02.prompt.md:67`.
 - 2026-12-18 — HU-BENCH: método v1 y baseline generados; el gold set queda como propuesta del agente a la espera de revisión humana, así que la casilla sigue sin marcar.
+- 2026-12-21 — HU-BENCH pasa a método v2 por revisión del humano: índice regenerado y `indice_al_dia` verificado antes del baseline; se retiran los casos cuyo documento está en el contexto base y se agregan tres tareas reales; el baseline v1 queda retirado. Gold set sigue sin revisar.

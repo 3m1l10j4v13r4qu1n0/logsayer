@@ -91,3 +91,7 @@ def test_report_is_reproducible(tmp_path: Path) -> None:
     assert json.dumps(first, sort_keys=True) == json.dumps(second, sort_keys=True)
     assert first["resumen"]["recall_medio"] == 1.0
     assert first["metadata"]["estado_gold"] == "revisado"
+    assert first["metadata"]["indice_al_dia"] == "warn"
+    result = first["casos"][0]["resultados"]
+    assert result["n_solicitados"] == 5
+    assert result["primera_posicion_correcta"] == 1

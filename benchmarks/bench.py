@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Any
 
 SCHEMA = "logsayer-benchmark/1"
-METODO = "benchmarks/README.md#metodo-v1"
+METODO = "benchmarks/README.md#metodo-v2"
 BASE_FILES = ("AGENTS.md", "docs/project_state.md")
 INDEX_FILE = "docs/00_memory_index.md"
 DOCS_DIR = "docs"
@@ -201,6 +201,9 @@ def case_result(case: dict[str, Any], cli: list[str], project: Path) -> dict[str
     )
     precision = round(len(matched) / len(hits), 3) if hits else 0.0
     recall = round(len(matched) / len(gold), 3) if gold else 0.0
+    first_correct = next(
+        (position for position, path in enumerate(hits, 1) if path in gold), None
+    )
     return {
         "id": case["id"],
         "archivo": case["archivo"],
@@ -215,8 +218,11 @@ def case_result(case: dict[str, Any], cli: list[str], project: Path) -> dict[str
         },
         "busqueda": search,
         "resultados": {
+            "n_solicitados": case["limite"],
+            "n_devueltos": len(hits),
             "hits": hits,
             "gold_recuperados": matched,
+            "primera_posicion_correcta": first_correct,
             "falsos_positivos": len(hits) - len(matched),
             "precision": precision,
             "recall": recall,
@@ -272,6 +278,15 @@ def build_report(
                 raise SystemExit(f"{case['id']}: el gold {gold!r} no existe en docs/.")
     checks = cli_call(cli, project, "check")
     process = cli_call(cli, project, "process", "check")
+    process_parsed = parse_checks(process["stdout"])
+    index_status = next(
+        (
+            item["estado"]
+            for item in process_parsed["chequeos"]
+            if item["nombre"] == "indice_al_dia"
+        ),
+        None,
+    )
     recalls = [case["resultados"]["recall"] for case in cases]
     return {
         "schema": SCHEMA,
@@ -287,6 +302,7 @@ def build_report(
             "contexto_base": list(BASE_FILES),
             "variante_indice": INDEX_FILE,
             "estimacion_tokens": "ceil(caracteres/4)",
+            "indice_al_dia": index_status,
             "estado_gold": (
                 "revisado"
                 if all(case["gold_revisado"] for case in cases)
@@ -309,7 +325,7 @@ def build_report(
         },
         "ruido": {
             "check": {**checks, "parse": parse_checks(checks["stdout"])},
-            "process_check": {**process, "parse": parse_checks(process["stdout"])},
+            "process_check": {**process, "parse": process_parsed},
         },
         "actualizacion": update_metric(project),
     }
@@ -327,6 +343,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"- Commit del proyecto: {meta['commit_proyecto']}",
         f"- Método: `{report['metodo']}`",
         f"- Tokens: {meta['estimacion_tokens']} (estimación, no tokenizer real)",
+        f"- Índice al día: {meta['indice_al_dia']}",
         f"- Gold set: {meta['estado_gold']}",
         "",
         "## Contexto inicial",
@@ -343,14 +360,16 @@ def render_markdown(report: dict[str, Any]) -> str:
         "",
         "## Casos de recuperación",
         "",
-        "| ID | Query | Recall | Precision | Hits | Tokens recuperados |",
-        "| --- | --- | ---: | ---: | ---: | ---: |",
+        "| ID | Query | N | 1.º correcto | Recall | Precision | Hits | Tokens |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for case in report["casos"]:
         result = case["resultados"]
+        position = result["primera_posicion_correcta"]
         lines.append(
-            f"| {case['id']} | `{case['query']}` | {result['recall']} | "
-            f"{result['precision']} | {len(result['hits'])} | "
+            f"| {case['id']} | `{case['query']}` | {result['n_solicitados']} | "
+            f"{position if position is not None else '—'} | {result['recall']} | "
+            f"{result['precision']} | {result['n_devueltos']} | "
             f"{result['tokens_recuperados']} |"
         )
     lines += [

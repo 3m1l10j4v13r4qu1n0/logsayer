@@ -13,6 +13,7 @@ ciclo. La 10 (frontmatter extendido) sigue desplazada a propósito: solo entra s
 duele.
 
 - **Fase 11 (en curso, planificación/ejecución gradual):** Continuidad y observabilidad. Plan: `docs/03_process/plan_fase11_continuidad_observabilidad.md`. Próxima acción: HU-BENCH (método y baseline). Avance: D-07 cerrado con veredictos de la Decidora en sesión separada (HU-17/HU-18 `cumple` en `audit_2026-10-02.md`), contador reseteado a 0; DOC-01 y registro D42-D49 aplicados y confirmados.
+- **Snapshot actualizado (2026-12-21):** correcciones de redacción autorizadas por el responsable humano en D40/D41 y en las filas HU-17/HU-18 del reporte del 2026-10-02; sin cambio de veredictos.
 
 - **Versión:** 0.9.0 publicada en PyPI el 2026-10-07 por el job de CI con
   **Trusted Publishing (OIDC)** (tag `v0.9.0` en `0e98fd4`, run `37656894490`):

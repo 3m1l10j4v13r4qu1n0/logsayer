@@ -1,7 +1,7 @@
 {
   "id": "tarea-hu19-rotacion",
   "question": "Voy a diseñar la rotación de project_state.md (HU-19): ¿qué contratos debo respetar?",
-  "query": "decisions D44 D47",
+  "query": "¿qué decisión y diseño de memoria debo respetar para rotar el estado del proyecto?",
   "limit": 5,
   "gold": [
     "02_technical/decisions.md",

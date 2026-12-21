@@ -50,19 +50,20 @@ mide el artefacto desactualizado, no la calidad del retrieval.
    pasa tal cual a `logsayer memory search`), `limit` (N) y `gold`: la lista de
    documentos de `docs/` que realmente responden la pregunta.
 4. **Gold set humano.** La referencia se elige leyendo los documentos, no con
-   el mecanismo que se evalúa. Los casos actuales son una **propuesta** con
-   `gold_reviewed_by: null`; antes de cerrar HU-BENCH una persona revisa cada
-   `gold` y completa `gold_reviewed_by` y `gold_reviewed_at` con la fecha de
-   revisión. El reporte declara `estado_gold` y el resumen cuenta cuántos
-   casos quedaron revisados.
+   el mecanismo que se evalúa, y la define la persona antes de ver qué devuelve
+   el buscador. En los casos de tarea el `gold` es solo una propuesta del agente:
+   se deja intacto y con `gold_reviewed_by: null` / `gold_reviewed_at: null`
+   hasta que una persona lo confirme. El reporte declara `estado_gold` y el
+   resumen cuenta cuántos casos quedaron revisados.
 5. **Recuperación.** Para cada caso se ejecuta
    `logsayer memory search <query> --limit <limit>` y se parsean las rutas de
    las filas numeradas. Se reportan `n_solicitados` (N), `n_devueltos`,
    `primera_posicion_correcta` (puesto 1-based del primer documento del gold
    entre los resultados, o `null` si no aparece), `recall` (gold recuperado /
-   gold), `precision` (gold recuperado / resultados devueltos) y
+   gold), `precision` (gold recuperado / resultados devueltos, no sobre N) y
    `tokens_recuperados` (suma de la estimación por documento devuelto que
-   exista en disco).
+   exista en disco). Con gold de un solo documento, la precisión se compara
+   mejor con `recall` y `primera_posicion_correcta`: ver *Límites*.
 6. **Ruido.** Se ejecutan `logsayer check` y `logsayer process check`; se
    cuentan `ok`, `warn` y `fail` según la marca de cada línea. Se llama
    "accionables" a `warn` + `fail` porque su detalle propone una acción. El
@@ -95,11 +96,14 @@ mide el artefacto desactualizado, no la calidad del retrieval.
 - Los tokens estimados no son consumo real; si algún agente expone su consumo,
   se registra como métrica separada.
 - El tamaño de lo recuperado no mide calidad del contexto, y la precisión contra
-  un gold set humano no mide utilidad. Con gold de un solo documento la
-  precisión tiene un techo de `1/N`: aunque el documento correcto aparezca, el
-  máximo es `1 / n_solicitados`. Comparar precisiones entre casos con distinto
-  N o distinto tamaño del gold es una comparación inválida; para eso están
-  `recall` y `primera_posicion_correcta`.
+  un gold set humano no mide utilidad. La precisión se divide por los
+  **resultados devueltos** (`n_devueltos`), no por los pedidos (`N`): con gold
+  de un solo documento el techo es `1 / n_devueltos`, que solo vale `1/N`
+  cuando el buscador devuelve exactamente N resultados. Si devuelve menos, el
+  techo sube (por ejemplo `1/1 = 1.0`). Comparar precisiones entre casos con
+  distinto N, distinto `n_devueltos` o distinto tamaño del gold es una
+  comparación inválida; para eso se priorizan `recall` y
+  `primera_posicion_correcta`.
 - La cantidad de avisos no dice si son correctos; `warn` no bloquea (D7).
 - Este baseline es evidencia para D42: si el índice y `memory search` no
   recuperan lo que una persona marcó como necesario, recién ahí se evalúan

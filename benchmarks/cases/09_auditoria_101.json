@@ -1,7 +1,7 @@
 {
   "id": "tarea-auditoria",
   "question": "Voy a verificar los veredictos de HU-17/HU-18 y cerrar D-07: ¿qué tengo que leer?",
-  "query": "audit 2026-10-02 prompt",
+  "query": "¿cómo corro una auditoría por pasada y verifico los veredictos antes de cerrarla?",
   "limit": 5,
   "gold": [
     "02_technical/audit_protocol.md",

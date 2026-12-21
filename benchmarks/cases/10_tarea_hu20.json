@@ -1,7 +1,7 @@
 {
   "id": "tarea-hu20-git-check",
   "question": "Voy a implementar logsayer git check (HU-20): ¿qué necesito leer?",
-  "query": "D43 merge checklist git",
+  "query": "Voy a implementar un check de git: ¿qué debo leer?",
   "limit": 5,
   "gold": [
     "03_process/plan_fase11_continuidad_observabilidad.md",

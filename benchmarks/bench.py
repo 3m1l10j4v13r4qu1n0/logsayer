@@ -377,6 +377,13 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"Promedios: recall {report['resumen']['recall_medio']}, "
         f"precision {report['resumen']['precision_media']}.",
         "",
+        "La precision se divide por los resultados **devueltos**, no por N: con",
+        "gold de un solo documento el techo es `1 / n_devueltos`, que solo vale",
+        "`1/N` cuando el buscador devuelve N resultados; con menos resultados el",
+        "techo sube (p. ej. `1/1 = 1.0`). Compare primero `recall` y",
+        "`primera_posicion_correcta`: la precision no es comparable entre casos",
+        "con distinto N, distinto `n_devueltos` o distinto tamaño del gold.",
+        "",
         "## Ruido de chequeos",
         "",
         "| Comando | ok | warn | fail | Accionables |",

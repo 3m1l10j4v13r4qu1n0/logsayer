@@ -2,8 +2,8 @@
 
 - Fecha: 2026-12-21
 - Versión: 0.9.0
-- Commit del framework: eaab3ca8df969e2aadc5adebcbf5e353ab2198e1
-- Commit del proyecto: eaab3ca8df969e2aadc5adebcbf5e353ab2198e1
+- Commit del framework: e602ecec9f70b6aaec8fd44102a2b400addee1c1
+- Commit del proyecto: e602ecec9f70b6aaec8fd44102a2b400addee1c1
 - Método: `benchmarks/README.md#metodo-v2`
 - Tokens: ceil(caracteres/4) (estimación, no tokenizer real)
 - Índice al día: ok
@@ -29,11 +29,18 @@ Variante con índice: `docs/00_memory_index.md`.
 | definition-of-ready | `definition of ready` | 5 | 1 | 1.0 | 1.0 | 1 | 208 |
 | bitacora-fase7 | `logbook fase7` | 5 | 1 | 1.0 | 0.2 | 5 | 5723 |
 | hu18-presets | `HU-18 presets` | 5 | 1 | 1.0 | 0.333 | 3 | 2151 |
-| tarea-auditoria | `audit 2026-10-02 prompt` | 5 | 4 | 0.333 | 0.2 | 5 | 4942 |
-| tarea-hu20-git-check | `D43 merge checklist git` | 5 | 1 | 0.333 | 1.0 | 1 | 243 |
-| tarea-hu19-rotacion | `decisions D44 D47` | 5 | 1 | 0.333 | 1.0 | 1 | 8546 |
+| tarea-auditoria | `¿cómo corro una auditoría por pasada y verifico los veredictos antes de cerrarla?` | 5 | 1 | 0.333 | 0.2 | 5 | 5090 |
+| tarea-hu20-git-check | `Voy a implementar un check de git: ¿qué debo leer?` | 5 | 1 | 0.333 | 1.0 | 1 | 243 |
+| tarea-hu19-rotacion | `¿qué decisión y diseño de memoria debo respetar para rotar el estado del proyecto?` | 5 | 1 | 0.667 | 1.0 | 2 | 11230 |
 
-Promedios: recall 0.778, precision 0.659.
+Promedios: recall 0.815, precision 0.659.
+
+La precision se divide por los resultados **devueltos**, no por N: con
+gold de un solo documento el techo es `1 / n_devueltos`, que solo vale
+`1/N` cuando el buscador devuelve N resultados; con menos resultados el
+techo sube (p. ej. `1/1 = 1.0`). Compare primero `recall` y
+`primera_posicion_correcta`: la precision no es comparable entre casos
+con distinto N, distinto `n_devueltos` o distinto tamaño del gold.
 
 ## Ruido de chequeos
 
@@ -44,7 +51,7 @@ Promedios: recall 0.778, precision 0.659.
 
 ## Actualización del último commit
 
-Contexto modificado en HEAD~1..HEAD: 96 líneas, 1852 tokens estimados.
+Contexto modificado en HEAD~1..HEAD: 0 líneas, 0 tokens estimados.
 
 ## Límites
 

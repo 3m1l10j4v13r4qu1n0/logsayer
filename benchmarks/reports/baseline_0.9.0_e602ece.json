@@ -1,10 +1,10 @@
 {
   "actualizacion": {
-    "caracteres_cambiados": 7406,
+    "caracteres_cambiados": 0,
     "comparacion": "HEAD~1..HEAD",
     "disponible": true,
-    "lineas_cambiadas": 96,
-    "tokens_estimados": 1852
+    "lineas_cambiadas": 0,
+    "tokens_estimados": 0
   },
   "casos": [
     {
@@ -275,13 +275,13 @@
         "args": [
           "memory",
           "search",
-          "audit 2026-10-02 prompt",
+          "¿cómo corro una auditoría por pasada y verifico los veredictos antes de cerrarla?",
           "--limit",
           "5"
         ],
         "exit_code": 0,
         "stderr": "",
-        "stdout": "5 de 50 documentos · 'audit 2026-10-02 prompt'\n  1. 06_audits/audit_2026-09-24.prompt.md       · nivel 3 · audit, prompt\n  2. 06_audits/audit_2026-09-27.prompt.md       · nivel 3 · audit, prompt\n  3. 06_audits/audit_2026-09-29.prompt.md       · nivel 3 · audit, prompt\n  4. 06_audits/audit_2026-10-02.prompt.md       · nivel 3 · audit, prompt\n  5. 06_audits/audit_2026-12-18-hu-17.prompt.md · nivel 3 · audit, prompt\n"
+        "stdout": "5 de 50 documentos · '¿cómo corro una auditoría por pasada y verifico los veredictos antes de cerrarla?'\n  1. 02_technical/audit_protocol.md       · nivel 1 · audit\n  2. 06_audits/audit_2026-09-24.md        · nivel 3 · audit\n  3. 06_audits/audit_2026-09-24.prompt.md · nivel 3 · audit\n  4. 06_audits/audit_2026-09-27.md        · nivel 3 · audit\n  5. 06_audits/audit_2026-09-27.prompt.md · nivel 3 · audit\n"
       },
       "gold": [
         "02_technical/audit_protocol.md",
@@ -291,26 +291,26 @@
       "gold_revisado": false,
       "id": "tarea-auditoria",
       "limit": 5,
-      "query": "audit 2026-10-02 prompt",
+      "query": "¿cómo corro una auditoría por pasada y verifico los veredictos antes de cerrarla?",
       "question": "Voy a verificar los veredictos de HU-17/HU-18 y cerrar D-07: ¿qué tengo que leer?",
       "resultados": {
         "falsos_positivos": 4,
         "gold_recuperados": [
-          "06_audits/audit_2026-10-02.prompt.md"
+          "02_technical/audit_protocol.md"
         ],
         "hits": [
+          "02_technical/audit_protocol.md",
+          "06_audits/audit_2026-09-24.md",
           "06_audits/audit_2026-09-24.prompt.md",
-          "06_audits/audit_2026-09-27.prompt.md",
-          "06_audits/audit_2026-09-29.prompt.md",
-          "06_audits/audit_2026-10-02.prompt.md",
-          "06_audits/audit_2026-12-18-hu-17.prompt.md"
+          "06_audits/audit_2026-09-27.md",
+          "06_audits/audit_2026-09-27.prompt.md"
         ],
         "n_devueltos": 5,
         "n_solicitados": 5,
         "precision": 0.2,
-        "primera_posicion_correcta": 4,
+        "primera_posicion_correcta": 1,
         "recall": 0.333,
-        "tokens_recuperados": 4942
+        "tokens_recuperados": 5090
       },
       "revision": {
         "fecha": null,
@@ -323,13 +323,13 @@
         "args": [
           "memory",
           "search",
-          "D43 merge checklist git",
+          "Voy a implementar un check de git: ¿qué debo leer?",
           "--limit",
           "5"
         ],
         "exit_code": 0,
         "stderr": "",
-        "stdout": "1 de 50 documentos · 'D43 merge checklist git'\n  1. 03_process/merge-checklist.md · nivel 3 · merge, checklist\n"
+        "stdout": "1 de 50 documentos · 'Voy a implementar un check de git: ¿qué debo leer?'\n  1. 03_process/merge-checklist.md · nivel 3 · checklist\n"
       },
       "gold": [
         "03_process/plan_fase11_continuidad_observabilidad.md",
@@ -339,7 +339,7 @@
       "gold_revisado": false,
       "id": "tarea-hu20-git-check",
       "limit": 5,
-      "query": "D43 merge checklist git",
+      "query": "Voy a implementar un check de git: ¿qué debo leer?",
       "question": "Voy a implementar logsayer git check (HU-20): ¿qué necesito leer?",
       "resultados": {
         "falsos_positivos": 0,
@@ -367,13 +367,13 @@
         "args": [
           "memory",
           "search",
-          "decisions D44 D47",
+          "¿qué decisión y diseño de memoria debo respetar para rotar el estado del proyecto?",
           "--limit",
           "5"
         ],
         "exit_code": 0,
         "stderr": "",
-        "stdout": "1 de 50 documentos · 'decisions D44 D47'\n  1. 02_technical/decisions.md · nivel 1 · decisions\n"
+        "stdout": "2 de 50 documentos · '¿qué decisión y diseño de memoria debo respetar para rotar el estado del proyecto?'\n  1. 02_technical/memory_architecture.md · nivel 1 · memoria\n  2. 02_technical/decisions.md           · nivel 1 · decisions\n"
       },
       "gold": [
         "02_technical/decisions.md",
@@ -383,22 +383,24 @@
       "gold_revisado": false,
       "id": "tarea-hu19-rotacion",
       "limit": 5,
-      "query": "decisions D44 D47",
+      "query": "¿qué decisión y diseño de memoria debo respetar para rotar el estado del proyecto?",
       "question": "Voy a diseñar la rotación de project_state.md (HU-19): ¿qué contratos debo respetar?",
       "resultados": {
         "falsos_positivos": 0,
         "gold_recuperados": [
+          "02_technical/memory_architecture.md",
           "02_technical/decisions.md"
         ],
         "hits": [
+          "02_technical/memory_architecture.md",
           "02_technical/decisions.md"
         ],
-        "n_devueltos": 1,
+        "n_devueltos": 2,
         "n_solicitados": 5,
         "precision": 1.0,
         "primera_posicion_correcta": 1,
-        "recall": 0.333,
-        "tokens_recuperados": 8546
+        "recall": 0.667,
+        "tokens_recuperados": 11230
       },
       "revision": {
         "fecha": null,
@@ -456,8 +458,8 @@
   "fecha": "2026-12-21",
   "metadata": {
     "cli": "/home/emi/.local/share/uv/tools/logsayer/bin/logsayer",
-    "commit_framework": "eaab3ca8df969e2aadc5adebcbf5e353ab2198e1",
-    "commit_proyecto": "eaab3ca8df969e2aadc5adebcbf5e353ab2198e1",
+    "commit_framework": "e602ecec9f70b6aaec8fd44102a2b400addee1c1",
+    "commit_proyecto": "e602ecec9f70b6aaec8fd44102a2b400addee1c1",
     "contexto_base": [
       "AGENTS.md",
       "docs/project_state.md"
@@ -480,7 +482,7 @@
     "casos": 9,
     "gold_revisados": 0,
     "precision_media": 0.659,
-    "recall_medio": 0.778,
+    "recall_medio": 0.815,
     "tokens_base": 6520
   },
   "ruido": {

@@ -197,7 +197,7 @@ Los cuatro `.instructions.md` llevan `excludeAgent: "code-review"`. Los roles de
 
 La Decidora tiene que escribir la tabla de veredictos, así que el perfil de Copilot declara `edit` sobre su archivo. Declarar menos de lo que el prompt exige es la clase de defecto que D24 prohíbe, y es **exactamente** lo que encontró la auditoría del 2026-10-02 en `templates/adapters/claude/truthsayer.md.j2`, cuyo `tools:` no incluye `Write` ni `Edit` mientras su línea 24 dice que escribe la tabla. Eso no se arregla de paso acá: es otro adaptador, otra herramienta y otra HU, y quedó con fila propia (D-12) en la cola. Mezclarlo en el PR del adaptador nuevo habría hecho la revisión de D-07 más difícil de leer y la deuda más difícil de fechar.
 
-*Referencias: bitácora fase 3 del 2026-10-02, spec §6 (documentación oficial de GitHub Copilot: `custom-agents-configuration`, `create-custom-agents`, `custom-instructions-support`) y fila D-07 de `inbox/feedback_deudas_auditoria.md`.*
+*Referencias: bitácora fase 3 del 2026-10-02, spec §6 (documentación oficial de GitHub Copilot: `custom-agents-configuration`, `create-custom-agents`, `custom-instructions-support`) y fila D-07 del feedback de deudas de auditoría, 2026-10-05, cola local no versionada.*
 
 ## D41. `adaptadores_declarados` mide el conjunto de archivos del adaptador, no cada archivo
 
@@ -205,7 +205,7 @@ El check avisa cuando un nombre de `[adapters] enabled` está en `SUPPORTED` per
 
 Lo que sí se avisa, en orden: un nombre fuera de `SUPPORTED` no tiene nada que ejecutar y por eso corta antes de mirar archivos; después, los nombres declarados sin ningún archivo. Ninguna de las dos ramas corrige, como todo lo demás en Suk.
 
-*Referencias: HU-18, spec §4, y la fila D-08 de `inbox/feedback_deudas_auditoria.md`.*
+*Referencias: HU-18, spec §4, y la fila D-08 del feedback de deudas de auditoría, 2026-10-05, cola local no versionada.*
 
 ## D42 — Missionaria Protectiva no se implementa como subsistema/capa
 

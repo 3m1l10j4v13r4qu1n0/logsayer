@@ -98,8 +98,8 @@ desde el 2026-09-29: HU-14, HU-15 y HU-16). Desde el reset cerraron **HU-17**, e
 adaptador de Copilot (D-07), y **HU-18**, los presets de proyecto (D-08), que
 cerró la fase 7.
 
-El reporte del 2026-10-02 selló 16 HUs y su tabla está completa, así que
-`auditoria_completa` avisa por HU-17 y HU-18 hasta la próxima corrida: es D20
-funcionando — el alcance es la tabla sellada, no el directorio — y no un hueco.
-Umbral 3: falta 1 HU para que la Decidora vuelva a correr, y HU-19 sería la que
-la dispare.
+El reporte del 2026-10-02 tuvo un alcance sellado original de 16 HUs; la pasada
+puntual de D-07 agregó después HU-17 y HU-18, y la tabla tiene 18 filas hoy.
+`auditoria_completa` está en OK (D20: el alcance es la tabla sellada, no el
+directorio).
+Umbral 3: faltan 3 HUs para proponer auditoría (coherente con `logsayer audit status`).

@@ -86,6 +86,9 @@ D-07 → DOC-01 → registro D42-D49 → HU-BENCH → HU-21 → HU-19 diseño (c
 - Corregir D39 en `docs/project_state.md`: `excludeAgent` solo en los 4 archivos `.instructions.md` de Copilot, no como regla global.
 - Bug en `src/logsayer/core/suk.py:362-363`: un `preset` no-string se reporta como válido.
 - Contrastar los alias de herramientas de Copilot (`read`/`search`/`edit`/`execute`) con la documentación oficial de GitHub.
+- Regla documental (para aplicar al documentar): ninguna ruta de `inbox/` se cita en documentos versionados, ni siquiera bajo `_done/`; el origen se registra por nombre y fecha en prosa. Excepción: documentos que explican el funcionamiento de la bandeja (D6, D24) pueden mencionar la carpeta `inbox/` sin apuntar a un archivo concreto.
+- HU-21 (criterio a incorporar, sin implementar): toda ruta que apunte a un archivo dentro de `inbox/` se informa como "cita a staging no versionado" y no como "ruta muerta", con mensaje accionable. Las menciones a la carpeta sin archivo concreto no se marcan.
+- Tarea documental aparte, fuera de este PR: derivar la evidencia de D-11 (URL del run, verificación en PyPI, borrado del secreto) a una nota en el logbook, copiando los datos del archivo local sin reconstruirlos; y evaluar una decisión que registre el motivo de OIDC. Si algún dato no se puede confirmar, indicarlo.
 
 ## Cambios al plan
 
@@ -96,3 +99,4 @@ D-07 → DOC-01 → registro D42-D49 → HU-BENCH → HU-21 → HU-19 diseño (c
 - 2026-12-18 — El usuario verificó en venv limpio con `logsayer` 0.9.0 publicado: `init --preset minimal` (HU-18) y `agent add copilot` + `check` (HU-17).
 - 2026-12-18 — D-07 cerrado con veredictos emitidos por sesión separada de la que implementó; `logsayer check` en verde y `audit reset` ejecutado con aprobación.
 - 2026-12-18 — `audit reset` no tuvo commit propio: el comando se ejecutó con aprobación, pero `git log` no registra esa ejecución como un commit separado. La evidencia queda en este plan y en `docs/project_state.md`; `1f94556` (traído acá con cherry-pick como `2953af0`) contiene los veredictos y el contador en 0, no la ejecución del comando.
+- 2026-12-21 — Se anotan en pendientes (sin implementar): regla documental sobre citas a `inbox/` y criterio de HU-21 para "cita a staging no versionado"; tarea documental aparte para derivar la evidencia de D-11.

@@ -42,6 +42,7 @@ project_state.md                                     · nivel 0 · — · — ·
 06_audits/audit_2026-12-18-hu-18.prompt.md           · nivel 3 · — · — · audit, hu, prompt
 logbooks/00_index.md                                 · nivel 3 · — · —
 logbooks/logbook_dogfooding_01.md                    · nivel 3 · — · — · logbook, dogfooding
+logbooks/logbook_fase11_01.md                        · nivel 3 · — · — · logbook, fase11
 logbooks/logbook_fase1_01.md                         · nivel 3 · — · — · logbook, fase1
 logbooks/logbook_fase2_01.md                         · nivel 3 · — · — · logbook, fase2
 logbooks/logbook_fase3_01.md                         · nivel 3 · — · — · logbook, fase3

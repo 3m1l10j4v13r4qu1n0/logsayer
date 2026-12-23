@@ -12,8 +12,8 @@ HU-18) fue la última con diseño escrito y superficie sin implementar; cerró e
 ciclo. La 10 (frontmatter extendido) sigue desplazada a propósito: solo entra si
 duele.
 
-- **Fase 11 (en curso, planificación/ejecución gradual):** Continuidad y observabilidad. Plan: `docs/03_process/plan_fase11_continuidad_observabilidad.md`. Próxima acción: HU-BENCH (método y baseline). Avance: D-07 cerrado con veredictos de la Decidora en sesión separada (HU-17/HU-18 `cumple` en `audit_2026-10-02.md`), contador reseteado a 0; DOC-01 y registro D42-D49 aplicados y confirmados.
-- **Snapshot actualizado (2026-12-21):** correcciones de redacción autorizadas por el responsable humano en D40/D41 y en las filas HU-17/HU-18 del reporte del 2026-10-02; sin cambio de veredictos.
+- **Fase 11 (en curso, planificación/ejecución gradual):** Continuidad y observabilidad. Plan: `docs/03_process/plan_fase11_continuidad_observabilidad.md`. Próxima acción: HU-21 (verificación de enlaces internos en docs). Avance: D-07 cerrado con veredictos de la Decidora en sesión separada (HU-17/HU-18 `cumple` en `audit_2026-10-02.md`), contador reseteado a 0; DOC-01 y registro D42-D49 aplicados y confirmados; **HU-BENCH cerrada (2026-12-23)**: método v2, harness externo, 9 casos con gold revisado por el responsable humano y baseline regenerado con índice al día en `benchmarks/reports/baseline_0.9.0_d270859.{json,md}`.
+- **Snapshot actualizado (2026-12-23):** HU-BENCH cerrada; gold de los 3 casos de tarea definido por lectura directa de docs (sin usar el buscador) y confirmado por el responsable humano.
 
 - **Versión:** 0.9.0 publicada en PyPI el 2026-10-07 por el job de CI con
   **Trusted Publishing (OIDC)** (tag `v0.9.0` en `0e98fd4`, run `37656894490`):
@@ -36,7 +36,8 @@ duele.
 
 Pendientes, en orden:
 
-1. **Fase 11** — HU-BENCH (método y baseline), según plan.
+1. **Fase 11** — revisar el gold set de HU-BENCH en `benchmarks/cases/*.json` y
+   cerrar la HU; después HU-21, según plan.
 2. Fase 10 (frontmatter extendido) — desplazada, solo si duele.
 
 Las deudas D-01 a D-13 están cerradas según la documentación versionada. La cola local de feedback conserva una referencia histórica de D-07 bajo «Deudas abiertas», pendiente de actualizar. No quedan deudas abiertas vigentes en docs (revisión: 2026-12-21).
@@ -97,7 +98,9 @@ Las deudas D-01 a D-13 están cerradas según la documentación versionada. La c
 Auditoría del **2026-10-02** aprobada y contador reseteado a 0 (venían 3 HUs
 desde el 2026-09-29: HU-14, HU-15 y HU-16). Desde el reset cerraron **HU-17**, el
 adaptador de Copilot (D-07), y **HU-18**, los presets de proyecto (D-08), que
-cerró la fase 7.
+cerró la fase 7. El 2026-12-23 se cerró **HU-BENCH** (método/baseline/gold
+revisado) en fase 11; no es un directorio `HU-*` en `docs/04_user_stories/`, así
+que el contador derivado sigue en 0.
 
 El reporte del 2026-10-02 tuvo un alcance sellado original de 16 HUs; la pasada
 puntual de D-07 agregó después HU-17 y HU-18, y la tabla tiene 18 filas hoy.

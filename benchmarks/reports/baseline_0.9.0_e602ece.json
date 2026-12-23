@@ -1,0 +1,620 @@
+{
+  "actualizacion": {
+    "caracteres_cambiados": 0,
+    "comparacion": "HEAD~1..HEAD",
+    "disponible": true,
+    "lineas_cambiadas": 0,
+    "tokens_estimados": 0
+  },
+  "casos": [
+    {
+      "archivo": "02_memoria_arquitectura.json",
+      "busqueda": {
+        "args": [
+          "memory",
+          "search",
+          "memoria retrieval",
+          "--limit",
+          "5"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "1 de 50 documentos · 'memoria retrieval'\n  1. 02_technical/memory_architecture.md · nivel 1 · memoria, retrieval\n"
+      },
+      "gold": [
+        "02_technical/memory_architecture.md"
+      ],
+      "gold_revisado": false,
+      "id": "memoria-arquitectura",
+      "limit": 5,
+      "query": "memoria retrieval",
+      "question": "¿Dónde se decide qué indexa la memoria y cómo se ordena el retrieval?",
+      "resultados": {
+        "falsos_positivos": 0,
+        "gold_recuperados": [
+          "02_technical/memory_architecture.md"
+        ],
+        "hits": [
+          "02_technical/memory_architecture.md"
+        ],
+        "n_devueltos": 1,
+        "n_solicitados": 5,
+        "precision": 1.0,
+        "primera_posicion_correcta": 1,
+        "recall": 1.0,
+        "tokens_recuperados": 2684
+      },
+      "revision": {
+        "fecha": null,
+        "por": null
+      }
+    },
+    {
+      "archivo": "03_protocolo_auditoria.json",
+      "busqueda": {
+        "args": [
+          "memory",
+          "search",
+          "audit protocolo coverage worklist",
+          "--limit",
+          "5"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "5 de 50 documentos · 'audit protocolo coverage worklist'\n  1. 02_technical/audit_protocol.md       · nivel 1 · audit, protocolo, coverage, worklist\n  2. 06_audits/audit_2026-09-24.md        · nivel 3 · audit\n  3. 06_audits/audit_2026-09-24.prompt.md · nivel 3 · audit\n  4. 06_audits/audit_2026-09-27.md        · nivel 3 · audit\n  5. 06_audits/audit_2026-09-27.prompt.md · nivel 3 · audit\n"
+      },
+      "gold": [
+        "02_technical/audit_protocol.md"
+      ],
+      "gold_revisado": false,
+      "id": "protocolo-auditoria",
+      "limit": 5,
+      "query": "audit protocolo coverage worklist",
+      "question": "¿Cómo se calcula el alcance de una auditoría y qué check lo verifica?",
+      "resultados": {
+        "falsos_positivos": 4,
+        "gold_recuperados": [
+          "02_technical/audit_protocol.md"
+        ],
+        "hits": [
+          "02_technical/audit_protocol.md",
+          "06_audits/audit_2026-09-24.md",
+          "06_audits/audit_2026-09-24.prompt.md",
+          "06_audits/audit_2026-09-27.md",
+          "06_audits/audit_2026-09-27.prompt.md"
+        ],
+        "n_devueltos": 5,
+        "n_solicitados": 5,
+        "precision": 0.2,
+        "primera_posicion_correcta": 1,
+        "recall": 1.0,
+        "tokens_recuperados": 5090
+      },
+      "revision": {
+        "fecha": null,
+        "por": null
+      }
+    },
+    {
+      "archivo": "04_checklist_merge.json",
+      "busqueda": {
+        "args": [
+          "memory",
+          "search",
+          "merge checklist",
+          "--limit",
+          "5"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "1 de 50 documentos · 'merge checklist'\n  1. 03_process/merge-checklist.md · nivel 3 · merge, checklist\n"
+      },
+      "gold": [
+        "03_process/merge-checklist.md"
+      ],
+      "gold_revisado": false,
+      "id": "checklist-merge",
+      "limit": 5,
+      "query": "merge checklist",
+      "question": "¿Qué checklist se aplica antes de integrar una rama?",
+      "resultados": {
+        "falsos_positivos": 0,
+        "gold_recuperados": [
+          "03_process/merge-checklist.md"
+        ],
+        "hits": [
+          "03_process/merge-checklist.md"
+        ],
+        "n_devueltos": 1,
+        "n_solicitados": 5,
+        "precision": 1.0,
+        "primera_posicion_correcta": 1,
+        "recall": 1.0,
+        "tokens_recuperados": 243
+      },
+      "revision": {
+        "fecha": null,
+        "por": null
+      }
+    },
+    {
+      "archivo": "05_definition_of_ready.json",
+      "busqueda": {
+        "args": [
+          "memory",
+          "search",
+          "definition of ready",
+          "--limit",
+          "5"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "1 de 50 documentos · 'definition of ready'\n  1. 03_process/definition-of-ready.md · nivel 3 · definition, ready\n"
+      },
+      "gold": [
+        "03_process/definition-of-ready.md"
+      ],
+      "gold_revisado": false,
+      "id": "definition-of-ready",
+      "limit": 5,
+      "query": "definition of ready",
+      "question": "¿Qué condición debe cumplir una HU para arrancar?",
+      "resultados": {
+        "falsos_positivos": 0,
+        "gold_recuperados": [
+          "03_process/definition-of-ready.md"
+        ],
+        "hits": [
+          "03_process/definition-of-ready.md"
+        ],
+        "n_devueltos": 1,
+        "n_solicitados": 5,
+        "precision": 1.0,
+        "primera_posicion_correcta": 1,
+        "recall": 1.0,
+        "tokens_recuperados": 208
+      },
+      "revision": {
+        "fecha": null,
+        "por": null
+      }
+    },
+    {
+      "archivo": "06_bitacora_fase7.json",
+      "busqueda": {
+        "args": [
+          "memory",
+          "search",
+          "logbook fase7",
+          "--limit",
+          "5"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "5 de 50 documentos · 'logbook fase7'\n  1. logbooks/logbook_fase7_01.md      · nivel 3 · logbook, fase7\n  2. logbooks/logbook_dogfooding_01.md · nivel 3 · logbook\n  3. logbooks/logbook_fase11_01.md     · nivel 3 · logbook\n  4. logbooks/logbook_fase1_01.md      · nivel 3 · logbook\n  5. logbooks/logbook_fase2_01.md      · nivel 3 · logbook\n"
+      },
+      "gold": [
+        "logbooks/logbook_fase7_01.md"
+      ],
+      "gold_revisado": false,
+      "id": "bitacora-fase7",
+      "limit": 5,
+      "query": "logbook fase7",
+      "question": "¿Qué se decidió cuando se cerraron los presets de proyecto?",
+      "resultados": {
+        "falsos_positivos": 4,
+        "gold_recuperados": [
+          "logbooks/logbook_fase7_01.md"
+        ],
+        "hits": [
+          "logbooks/logbook_fase7_01.md",
+          "logbooks/logbook_dogfooding_01.md",
+          "logbooks/logbook_fase11_01.md",
+          "logbooks/logbook_fase1_01.md",
+          "logbooks/logbook_fase2_01.md"
+        ],
+        "n_devueltos": 5,
+        "n_solicitados": 5,
+        "precision": 0.2,
+        "primera_posicion_correcta": 1,
+        "recall": 1.0,
+        "tokens_recuperados": 5723
+      },
+      "revision": {
+        "fecha": null,
+        "por": null
+      }
+    },
+    {
+      "archivo": "08_hu18_presets.json",
+      "busqueda": {
+        "args": [
+          "memory",
+          "search",
+          "HU-18 presets",
+          "--limit",
+          "5"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "3 de 50 documentos · 'HU-18 presets'\n  1. 04_user_stories/HU-18/README.md            · nivel 2 · hu-18\n  2. 06_audits/audit_2026-12-18-hu-17.prompt.md · nivel 3 · hu\n  3. 06_audits/audit_2026-12-18-hu-18.prompt.md · nivel 3 · hu\n"
+      },
+      "gold": [
+        "04_user_stories/HU-18/README.md"
+      ],
+      "gold_revisado": false,
+      "id": "hu18-presets",
+      "limit": 5,
+      "query": "HU-18 presets",
+      "question": "¿Qué historia de usuario cerró los presets de proyecto?",
+      "resultados": {
+        "falsos_positivos": 2,
+        "gold_recuperados": [
+          "04_user_stories/HU-18/README.md"
+        ],
+        "hits": [
+          "04_user_stories/HU-18/README.md",
+          "06_audits/audit_2026-12-18-hu-17.prompt.md",
+          "06_audits/audit_2026-12-18-hu-18.prompt.md"
+        ],
+        "n_devueltos": 3,
+        "n_solicitados": 5,
+        "precision": 0.333,
+        "primera_posicion_correcta": 1,
+        "recall": 1.0,
+        "tokens_recuperados": 2151
+      },
+      "revision": {
+        "fecha": null,
+        "por": null
+      }
+    },
+    {
+      "archivo": "09_auditoria_101.json",
+      "busqueda": {
+        "args": [
+          "memory",
+          "search",
+          "¿cómo corro una auditoría por pasada y verifico los veredictos antes de cerrarla?",
+          "--limit",
+          "5"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "5 de 50 documentos · '¿cómo corro una auditoría por pasada y verifico los veredictos antes de cerrarla?'\n  1. 02_technical/audit_protocol.md       · nivel 1 · audit\n  2. 06_audits/audit_2026-09-24.md        · nivel 3 · audit\n  3. 06_audits/audit_2026-09-24.prompt.md · nivel 3 · audit\n  4. 06_audits/audit_2026-09-27.md        · nivel 3 · audit\n  5. 06_audits/audit_2026-09-27.prompt.md · nivel 3 · audit\n"
+      },
+      "gold": [
+        "02_technical/audit_protocol.md",
+        "06_audits/audit_2026-10-02.md",
+        "06_audits/audit_2026-10-02.prompt.md"
+      ],
+      "gold_revisado": false,
+      "id": "tarea-auditoria",
+      "limit": 5,
+      "query": "¿cómo corro una auditoría por pasada y verifico los veredictos antes de cerrarla?",
+      "question": "Voy a verificar los veredictos de HU-17/HU-18 y cerrar D-07: ¿qué tengo que leer?",
+      "resultados": {
+        "falsos_positivos": 4,
+        "gold_recuperados": [
+          "02_technical/audit_protocol.md"
+        ],
+        "hits": [
+          "02_technical/audit_protocol.md",
+          "06_audits/audit_2026-09-24.md",
+          "06_audits/audit_2026-09-24.prompt.md",
+          "06_audits/audit_2026-09-27.md",
+          "06_audits/audit_2026-09-27.prompt.md"
+        ],
+        "n_devueltos": 5,
+        "n_solicitados": 5,
+        "precision": 0.2,
+        "primera_posicion_correcta": 1,
+        "recall": 0.333,
+        "tokens_recuperados": 5090
+      },
+      "revision": {
+        "fecha": null,
+        "por": null
+      }
+    },
+    {
+      "archivo": "10_tarea_hu20.json",
+      "busqueda": {
+        "args": [
+          "memory",
+          "search",
+          "Voy a implementar un check de git: ¿qué debo leer?",
+          "--limit",
+          "5"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "1 de 50 documentos · 'Voy a implementar un check de git: ¿qué debo leer?'\n  1. 03_process/merge-checklist.md · nivel 3 · checklist\n"
+      },
+      "gold": [
+        "03_process/plan_fase11_continuidad_observabilidad.md",
+        "02_technical/decisions.md",
+        "03_process/merge-checklist.md"
+      ],
+      "gold_revisado": false,
+      "id": "tarea-hu20-git-check",
+      "limit": 5,
+      "query": "Voy a implementar un check de git: ¿qué debo leer?",
+      "question": "Voy a implementar logsayer git check (HU-20): ¿qué necesito leer?",
+      "resultados": {
+        "falsos_positivos": 0,
+        "gold_recuperados": [
+          "03_process/merge-checklist.md"
+        ],
+        "hits": [
+          "03_process/merge-checklist.md"
+        ],
+        "n_devueltos": 1,
+        "n_solicitados": 5,
+        "precision": 1.0,
+        "primera_posicion_correcta": 1,
+        "recall": 0.333,
+        "tokens_recuperados": 243
+      },
+      "revision": {
+        "fecha": null,
+        "por": null
+      }
+    },
+    {
+      "archivo": "11_tarea_hu19.json",
+      "busqueda": {
+        "args": [
+          "memory",
+          "search",
+          "¿qué decisión y diseño de memoria debo respetar para rotar el estado del proyecto?",
+          "--limit",
+          "5"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "2 de 50 documentos · '¿qué decisión y diseño de memoria debo respetar para rotar el estado del proyecto?'\n  1. 02_technical/memory_architecture.md · nivel 1 · memoria\n  2. 02_technical/decisions.md           · nivel 1 · decisions\n"
+      },
+      "gold": [
+        "02_technical/decisions.md",
+        "03_process/plan_fase11_continuidad_observabilidad.md",
+        "02_technical/memory_architecture.md"
+      ],
+      "gold_revisado": false,
+      "id": "tarea-hu19-rotacion",
+      "limit": 5,
+      "query": "¿qué decisión y diseño de memoria debo respetar para rotar el estado del proyecto?",
+      "question": "Voy a diseñar la rotación de project_state.md (HU-19): ¿qué contratos debo respetar?",
+      "resultados": {
+        "falsos_positivos": 0,
+        "gold_recuperados": [
+          "02_technical/memory_architecture.md",
+          "02_technical/decisions.md"
+        ],
+        "hits": [
+          "02_technical/memory_architecture.md",
+          "02_technical/decisions.md"
+        ],
+        "n_devueltos": 2,
+        "n_solicitados": 5,
+        "precision": 1.0,
+        "primera_posicion_correcta": 1,
+        "recall": 0.667,
+        "tokens_recuperados": 11230
+      },
+      "revision": {
+        "fecha": null,
+        "por": null
+      }
+    }
+  ],
+  "contexto": {
+    "base": {
+      "archivos": [
+        {
+          "archivo": "AGENTS.md",
+          "caracteres": 12267,
+          "existe": true,
+          "lineas": 106,
+          "tokens_estimados": 3067
+        },
+        {
+          "archivo": "docs/project_state.md",
+          "caracteres": 13810,
+          "existe": true,
+          "lineas": 106,
+          "tokens_estimados": 3453
+        }
+      ],
+      "tokens_estimados": 6520
+    },
+    "base+index": {
+      "archivos": [
+        {
+          "archivo": "AGENTS.md",
+          "caracteres": 12267,
+          "existe": true,
+          "lineas": 106,
+          "tokens_estimados": 3067
+        },
+        {
+          "archivo": "docs/project_state.md",
+          "caracteres": 13810,
+          "existe": true,
+          "lineas": 106,
+          "tokens_estimados": 3453
+        },
+        {
+          "archivo": "docs/00_memory_index.md",
+          "caracteres": 4399,
+          "existe": true,
+          "lineas": 54,
+          "tokens_estimados": 1100
+        }
+      ],
+      "tokens_estimados": 7620
+    }
+  },
+  "fecha": "2026-12-21",
+  "metadata": {
+    "cli": "/home/emi/.local/share/uv/tools/logsayer/bin/logsayer",
+    "commit_framework": "e602ecec9f70b6aaec8fd44102a2b400addee1c1",
+    "commit_proyecto": "e602ecec9f70b6aaec8fd44102a2b400addee1c1",
+    "contexto_base": [
+      "AGENTS.md",
+      "docs/project_state.md"
+    ],
+    "estado_gold": "propuesto: pendiente de revisión humana",
+    "estimacion_tokens": "ceil(caracteres/4)",
+    "indice_al_dia": "ok",
+    "proyecto": "/home/emi/Documents/repos_github/logsayer",
+    "variante_indice": "docs/00_memory_index.md",
+    "version_cli": "0.9.0",
+    "version_declarada": {
+      "__version__": "0.9.0",
+      "pyproject": "0.9.0",
+      "sincronizadas": true
+    },
+    "version_logsayer": "0.9.0"
+  },
+  "metodo": "benchmarks/README.md#metodo-v2",
+  "resumen": {
+    "casos": 9,
+    "gold_revisados": 0,
+    "precision_media": 0.659,
+    "recall_medio": 0.815,
+    "tokens_base": 6520
+  },
+  "ruido": {
+    "check": {
+      "args": [
+        "check"
+      ],
+      "exit_code": 0,
+      "parse": {
+        "accionables": 0,
+        "cantidades": {
+          "fail": 0,
+          "ok": 13,
+          "warn": 0
+        },
+        "chequeos": [
+          {
+            "detalle": "OK",
+            "estado": "ok",
+            "nombre": "marcadores_raiz"
+          },
+          {
+            "detalle": "OK",
+            "estado": "ok",
+            "nombre": "estructura_capas"
+          },
+          {
+            "detalle": "OK",
+            "estado": "ok",
+            "nombre": "estado_capa2"
+          },
+          {
+            "detalle": "OK",
+            "estado": "ok",
+            "nombre": "bitacora_indice"
+          },
+          {
+            "detalle": "OK",
+            "estado": "ok",
+            "nombre": "hus_ubicacion"
+          },
+          {
+            "detalle": "OK",
+            "estado": "ok",
+            "nombre": "capas_mezcladas"
+          },
+          {
+            "detalle": "OK",
+            "estado": "ok",
+            "nombre": "header_capa1"
+          },
+          {
+            "detalle": "vacía",
+            "estado": "ok",
+            "nombre": "bandeja_entrada"
+          },
+          {
+            "detalle": "OK",
+            "estado": "ok",
+            "nombre": "estado_al_dia"
+          },
+          {
+            "detalle": "OK",
+            "estado": "ok",
+            "nombre": "auditoria_completa"
+          },
+          {
+            "detalle": "declaradas 0, derivadas 0",
+            "estado": "ok",
+            "nombre": "contador_hus_al_dia"
+          },
+          {
+            "detalle": "sin preset declarado",
+            "estado": "ok",
+            "nombre": "preset_conocido"
+          },
+          {
+            "detalle": "sin adaptadores declarados",
+            "estado": "ok",
+            "nombre": "adaptadores_declarados"
+          }
+        ],
+        "no_accionables": 13
+      },
+      "stderr": "",
+      "stdout": "Suk Doctor — verificación mecánica de logsayer\n\n✔ marcadores_raiz: OK\n✔ estructura_capas: OK\n✔ estado_capa2: OK\n✔ bitacora_indice: OK\n✔ hus_ubicacion: OK\n✔ capas_mezcladas: OK\n✔ header_capa1: OK\n✔ bandeja_entrada: vacía\n✔ estado_al_dia: OK\n✔ auditoria_completa: OK\n✔ contador_hus_al_dia: declaradas 0, derivadas 0\n✔ preset_conocido: sin preset declarado\n✔ adaptadores_declarados: sin adaptadores declarados\n\nEstado: sano.\n"
+    },
+    "process_check": {
+      "args": [
+        "process",
+        "check"
+      ],
+      "exit_code": 0,
+      "parse": {
+        "accionables": 0,
+        "cantidades": {
+          "fail": 0,
+          "ok": 5,
+          "warn": 0
+        },
+        "chequeos": [
+          {
+            "detalle": "OK",
+            "estado": "ok",
+            "nombre": "estado_documentado"
+          },
+          {
+            "detalle": "OK",
+            "estado": "ok",
+            "nombre": "proceso_desplegado"
+          },
+          {
+            "detalle": "OK",
+            "estado": "ok",
+            "nombre": "acuerdo_coordinacion"
+          },
+          {
+            "detalle": "OK",
+            "estado": "ok",
+            "nombre": "definition_of_ready"
+          },
+          {
+            "detalle": "OK",
+            "estado": "ok",
+            "nombre": "indice_al_dia"
+          }
+        ],
+        "no_accionables": 5
+      },
+      "stderr": "",
+      "stdout": "Fremen — verificación de proceso de logsayer\n\n✔ estado_documentado: OK\n✔ proceso_desplegado: OK\n✔ acuerdo_coordinacion: OK\n✔ definition_of_ready: OK\n✔ indice_al_dia: OK\n\nEstado: sano.\n"
+    }
+  },
+  "schema": "logsayer-benchmark/1"
+}

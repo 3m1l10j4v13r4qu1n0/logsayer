@@ -1,0 +1,14 @@
+{
+  "id": "tarea-hu20-git-check",
+  "question": "Voy a implementar logsayer git check (HU-20): ¿qué necesito leer?",
+  "query": "Voy a implementar un check de git: ¿qué debo leer?",
+  "limit": 5,
+  "gold": [
+    "03_process/plan_fase11_continuidad_observabilidad.md",
+    "02_technical/decisions.md",
+    "03_process/merge-checklist.md"
+  ],
+  "note": "Tarea real: criterios de HU-20 en el plan, decisión D43 (solo lectura) y checklist de merge como referencia operativa. Gold definido por lectura directa de los docs (sin usar el buscador); revisión humana confirmada por el responsable.",
+  "gold_reviewed_by": "Emilio Javier Aquino",
+  "gold_reviewed_at": "2026-12-23"
+}

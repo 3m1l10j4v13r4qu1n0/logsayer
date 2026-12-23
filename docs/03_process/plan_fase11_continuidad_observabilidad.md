@@ -32,11 +32,22 @@ D-07 → DOC-01 → registro D42-D49 → HU-BENCH → HU-21 → HU-19 diseño (c
   - Decisiones: D42, D43, D44, D45, D46, D47, D48, D49
   - Evidencia: 2026-12-18. D42-D49 registradas en `docs/02_technical/decisions.md` (D45 activa; D42-D44,D46-D49 propuestas).
 
-- [ ] **HU-BENCH — Método y baseline de benchmark** (determinista/medición)
+- [x] **HU-BENCH — Método y baseline de benchmark** (determinista/medición)
   - Depende de: D-07, DOC-01
   - Criterio de aceptación: `benchmarks/` externo al núcleo (sin imports de `src/logsayer/*`); usa CLI y lee archivos; tokens `ceil(chars/4)` declarado como estimación; contexto base `AGENTS.md + docs/project_state.md` (índices como variantes); 5-10 casos en `benchmarks/cases/*.json` con gold set humano; salida JSON+MD reproducible; baseline registra versión logsayer, commit, fecha, método.
-  - Decisiones: método documentado en `benchmarks/README.md`
-  - Evidencia:
+  - Decisiones: método documentado en `benchmarks/README.md#metodo-v2`
+  - Evidencia: 2026-12-21. Corrección del método: se regeneró el índice con
+    `logsayer memory index` y `logsayer process check` quedó sin el aviso
+    `indice_al_dia` **antes** de correr el baseline; el reporte guarda ese estado en
+    metadata. Se retiraron `estado-proyecto` y `stack-tecnologico` porque ambos
+    documentos ya están en el contexto base (`project_state.md` y `AGENTS.md`).
+    Quedan 9 casos, tres de ellos como tarea real con gold de 2-3 documentos
+    (`tarea-hu20-git-check`, `tarea-hu19-rotacion`, `tarea-auditoria`). El reporte
+    JSON/MD incorpora `n_solicitados`, `primera_posicion_correcta`, precisión y
+    recall; el README aclara el techo `1/N` de la precisión con gold de un solo
+    documento. Baseline regenerado en `benchmarks/reports/` (nombre con versión y
+    commit). Batería: 272 tests, ruff, mypy y `logsayer check` en verde.
+  - Cierre 2026-12-23: gold set de los 9 casos revisado y confirmado por el responsable humano (Emilio Javier Aquino). Los 3 casos de tarea quedaron definidos por lectura directa de los docs (sin usar el buscador): `tarea-auditoria` -> `02_technical/audit_protocol.md`, `06_audits/audit_2026-10-02.md`, `03_process/plan_fase11_continuidad_observabilidad.md`; `tarea-hu20-git-check` y `tarea-hu19-rotacion` mantienen el gold propuesto (coincide con lo que se abriría de verdad). Baseline regenerado con índice al día en `benchmarks/reports/baseline_0.9.0_d270859.{json,md}`.
 
 - [ ] **HU-21 — Verificación de enlaces internos en docs** (determinista)
   - Depende de: D-07
@@ -103,4 +114,6 @@ D-07 → DOC-01 → registro D42-D49 → HU-BENCH → HU-21 → HU-19 diseño (c
 - 2026-12-18 — `audit reset` no tuvo commit propio: el comando se ejecutó con aprobación, pero `git log` no registra esa ejecución como un commit separado. La evidencia queda en este plan y en `docs/project_state.md`; `1f94556` (traído acá con cherry-pick como `2953af0`) contiene los veredictos y el contador en 0, no la ejecución del comando.
 - 2026-12-21 — Se anotan en pendientes (sin implementar): regla documental sobre citas a `inbox/` y criterio de HU-21 para "cita a staging no versionado"; tarea documental aparte para derivar la evidencia de D-11.
 - 2026-12-21 — Se anotan, sin corregir, otras citas heredadas a archivos concretos de la bandeja como casos reales para HU-21: `docs/02_technical/memory_architecture.md:21` y los prompt sellados `docs/06_audits/audit_2026-09-29.prompt.md:67` y `docs/06_audits/audit_2026-10-02.prompt.md:67`.
+- 2026-12-18 — HU-BENCH: método v1 y baseline generados; el gold set queda como propuesta del agente a la espera de revisión humana, así que la casilla sigue sin marcar.
+- 2026-12-21 — HU-BENCH pasa a método v2 por revisión del humano: índice regenerado y `indice_al_dia` verificado antes del baseline; se retiran los casos cuyo documento está en el contexto base y se agregan tres tareas reales; el baseline v1 queda retirado. Gold set sigue sin revisar.
 - 2026-12-23 — Propuestas operativas post D-07 (pendientes de aprobación): se propusieron 5 reglas para `AGENTS.md` (irreversibles/publicación con ejecución humana; no atribuir aprobaciones; reportes sellados solo con nota fechada explícita y veredictos por Decidora en sesión separada; evidencia con salida literal/diff completo; una rama por tema desde develop + `git grep` al cambiar estado de deuda/decisión). Se evaluaron 4 candidatos mecánicos: (A) veredicto en archivo separado + `audit apply` (candidato de HU-23, pero requiere HU propia si se aprueba), (B) check de reportes sellados por diff Git (no propuesto: no determinista sin contrato de sello/nota), (C) `audit reset` con traza versionada/commit propio de flujo (HU propia, sin que el CLI haga git commit), (D) check de “mismo hecho con valores distintos” (no propuesto: falsos positivos altos; se justifica regla 5). No se implementó nada.

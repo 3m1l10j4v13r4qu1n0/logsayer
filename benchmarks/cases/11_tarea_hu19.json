@@ -1,0 +1,14 @@
+{
+  "id": "tarea-hu19-rotacion",
+  "question": "Voy a diseñar la rotación de project_state.md (HU-19): ¿qué contratos debo respetar?",
+  "query": "¿qué decisión y diseño de memoria debo respetar para rotar el estado del proyecto?",
+  "limit": 5,
+  "gold": [
+    "02_technical/decisions.md",
+    "03_process/plan_fase11_continuidad_observabilidad.md",
+    "02_technical/memory_architecture.md"
+  ],
+  "note": "Tarea real: criterios/contratos de HU-19 en el plan, decisiones D44/D47 y diseño de memoria (D18) que la rotación no puede romper. Gold definido por lectura directa de los docs (sin usar el buscador); revisión humana confirmada por el responsable.",
+  "gold_reviewed_by": "Emilio Javier Aquino",
+  "gold_reviewed_at": "2026-12-23"
+}

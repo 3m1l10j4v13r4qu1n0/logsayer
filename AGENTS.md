@@ -21,8 +21,15 @@ Lo que sigue es lo único que se agrega a la regla global de git: el ciclo y los
 3. Trabajar y commitear (tema por commit). Antes de abrir el PR, integrar develop: `git fetch && git merge origin/develop` **dentro de la rama** y resolver los conflictos ahí.
 4. `git push -u origin <rama>`
 5. `gh pr create --base develop --head <rama> --title "..." --body "..."`
-6. Merge a `develop` solo con `gh pr merge --merge <n>` (nunca squash) y **solo con aprobación explícita del usuario**. Lo mismo para push, PR y tag: sin aprobación, no se ejecuta.
+6. Merge a `develop` solo con `gh pr merge --merge <n>` (nunca squash) y **solo con aprobación explícita del usuario**. Lo mismo para push, PR, rebase y tag: sin aprobación explícita escrita del humano, no se ejecuta (ver Reglas operativas).
 7. Release: PR `develop` → `main` + tag semver en el commit de release. **El tag publica**: dispara `.github/workflows/publish.yml`, así que a PyPI no se sube a mano. Ese job corre la batería antes de publicar y se corta si el tag no declara la versión de `pyproject.toml` y la de `__version__`.
+
+### Reglas operativas
+- **Operaciones irreversibles o de publicación** (`audit reset`, `push`, crear PR, merge, rebase, tag): las ejecuta el responsable humano. El agente prepara el comando exacto y muestra el resultado esperado; no las ejecuta sin aprobación explícita escrita en el mensaje del humano.
+- **Aprobaciones**: el agente no registra una aprobación del humano a menos que el texto esté en un mensaje del propio humano. No la atribuye ni la infiere. Ante duda, pregunta antes de actuar.
+- **Reportes de auditoría sellados** (`docs/06_audits/audit_*.md` con veredictos en la worklist): no se editan. La única excepción es agregar una nota fechada al final del archivo, y solo con instrucción explícita del humano que incluya el texto exacto a agregar. Los veredictos los emite la Decidora en sesión separada; el agente de implementación no completa la tabla de veredictos.
+- **Evidencia verificable**: toda afirmación de verificación (check en verde, prueba manual, resultado de comando) se registra con la salida del comando pegada o citada literal, no resumida. Los diffs se muestran completos, sin abreviar con `(...)`.
+- **Una rama por tema, siempre desde `develop`**. Un cambio documental de cierre se integra antes de abrir la rama del siguiente tema. Cuando cambia el estado de una deuda o decisión, hacer `git grep` del hecho en todo el repo (`AGENTS.md`, `README*`, `logsayer_especificacion_maestra.md`, plan, `docs/project_state.md`, docs relacionadas) y actualizar todas las menciones en el mismo PR.
 
 ### Checklist pre-merge (los tres, en verde)
 - `python -m pytest -q`
@@ -78,6 +85,7 @@ Este repo usa logsayer sobre sí mismo (marco de sesiones, spec §7). Los umbral
 - Decisión de arquitectura nueva → candidata a entrada de logbook y a `docs/02_technical/decisions.md`; nunca se escribe directo en el estado.
 
 ### Al cerrar sesión o commit (requiere aprobación previa)
+- Requiere aprobación explícita escrita del humano (ver Reglas operativas).
 - Sobrescribir `docs/project_state.md` (snapshot, no acumulativo).
 - Append en el logbook activo `docs/logbooks/logbook_dogfooding_NN.md`.
 - Si el logbook activo supera las 400 líneas, crear `NN+1` y actualizar `00_index.md`.
@@ -86,7 +94,8 @@ Este repo usa logsayer sobre sí mismo (marco de sesiones, spec §7). Los umbral
 ### Auditoría (Decidora de Verdad)
 - Disparador: contador >= 3 HUs. Ejecutar `logsayer audit run`.
 - Compara `docs/04_user_stories/` contra el código real; resultado en `docs/06_audits/audit_<fecha>.md`.
-- Resetear el contador tras la aprobación.
+- Los veredictos los emite la Decidora en sesión separada; los reportes sellados no se editan (ver Reglas operativas).
+- Resetear el contador (`logsayer audit reset`) solo con aprobación explícita escrita del humano (ver Reglas operativas).
 
 ## Estado actual
 - Dogfooding del marco activo: logsayer se gobierna a sí mismo (docs/ bootstrappeado con `init --here` en modo adopt, HUs reales HU-01..17 en `docs/04_user_stories/`, logbooks por fase, auditorías 2026-09-24, 2026-09-27, 2026-09-29 y 2026-10-02 —esta última pasada el 2026-10-05— aprobadas, contador en 1).

@@ -6,9 +6,9 @@
   "gold": [
     "02_technical/audit_protocol.md",
     "06_audits/audit_2026-10-02.md",
-    "06_audits/audit_2026-10-02.prompt.md"
+    "03_process/plan_fase11_continuidad_observabilidad.md"
   ],
-  "note": "Tarea real: protocolo de pasada, reporte sellado y brief que siguió la Decidora. Gold propuesto, pendiente de revisión humana.",
-  "gold_reviewed_by": null,
-  "gold_reviewed_at": null
+  "note": "Tarea real: protocolo de pasada, reporte con las filas HU-17/HU-18 y plan con el criterio de aceptación de D-07. Gold definido por lectura directa de los docs (sin usar el buscador); revisión humana confirmada por el responsable.",
+  "gold_reviewed_by": "Emilio Javier Aquino",
+  "gold_reviewed_at": "2026-12-23"
 }

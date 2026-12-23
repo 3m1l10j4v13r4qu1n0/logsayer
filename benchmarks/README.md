@@ -112,6 +112,6 @@ mide el artefacto desactualizado, no la calidad del retrieval.
 ## Estado
 
 Baseline sobre `0.9.0` regenerado con el índice al día (método v2): ver
-`reports/` y la bitácora de fase 11. El gold set queda pendiente de revisión
-humana hasta que se completen los campos `gold_reviewed_by` /
-`gold_reviewed_at` en `cases/*.json`.
+`reports/` y la bitácora de fase 11. El gold set de los 9 casos fue revisado
+y confirmado por el responsable humano (2026-12-23); baseline regenerado en
+`reports/baseline_0.9.0_d270859.{json,md}`.

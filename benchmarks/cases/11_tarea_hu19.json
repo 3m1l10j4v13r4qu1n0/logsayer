@@ -8,7 +8,7 @@
     "03_process/plan_fase11_continuidad_observabilidad.md",
     "02_technical/memory_architecture.md"
   ],
-  "note": "Tarea real: decisiones D44/D47, contrato del plan y diseño de memoria (D18). Gold propuesto, pendiente de revisión humana.",
-  "gold_reviewed_by": null,
-  "gold_reviewed_at": null
+  "note": "Tarea real: criterios/contratos de HU-19 en el plan, decisiones D44/D47 y diseño de memoria (D18) que la rotación no puede romper. Gold definido por lectura directa de los docs (sin usar el buscador); revisión humana confirmada por el responsable.",
+  "gold_reviewed_by": "Emilio Javier Aquino",
+  "gold_reviewed_at": "2026-12-23"
 }

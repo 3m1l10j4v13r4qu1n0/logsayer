@@ -3,8 +3,10 @@
   "question": "¿Qué historia de usuario cerró los presets de proyecto?",
   "query": "HU-18 presets",
   "limit": 5,
-  "gold": ["04_user_stories/HU-18/README.md"],
+  "gold": [
+    "04_user_stories/HU-18/README.md"
+  ],
   "note": "Referencia humana: HU-18 es la fuente de verdad de `init --preset` (spec §4 y §5).",
-  "gold_reviewed_by": null,
-  "gold_reviewed_at": null
+  "gold_reviewed_by": "Emilio Javier Aquino",
+  "gold_reviewed_at": "2026-12-23"
 }

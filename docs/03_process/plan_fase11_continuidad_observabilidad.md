@@ -32,7 +32,7 @@ D-07 → DOC-01 → registro D42-D49 → HU-BENCH → HU-21 → HU-19 diseño (c
   - Decisiones: D42, D43, D44, D45, D46, D47, D48, D49
   - Evidencia: 2026-12-18. D42-D49 registradas en `docs/02_technical/decisions.md` (D45 activa; D42-D44,D46-D49 propuestas).
 
-- [ ] **HU-BENCH — Método y baseline de benchmark** (determinista/medición)
+- [x] **HU-BENCH — Método y baseline de benchmark** (determinista/medición)
   - Depende de: D-07, DOC-01
   - Criterio de aceptación: `benchmarks/` externo al núcleo (sin imports de `src/logsayer/*`); usa CLI y lee archivos; tokens `ceil(chars/4)` declarado como estimación; contexto base `AGENTS.md + docs/project_state.md` (índices como variantes); 5-10 casos en `benchmarks/cases/*.json` con gold set humano; salida JSON+MD reproducible; baseline registra versión logsayer, commit, fecha, método.
   - Decisiones: método documentado en `benchmarks/README.md#metodo-v2`
@@ -47,9 +47,7 @@ D-07 → DOC-01 → registro D42-D49 → HU-BENCH → HU-21 → HU-19 diseño (c
     recall; el README aclara el techo `1/N` de la precisión con gold de un solo
     documento. Baseline regenerado en `benchmarks/reports/` (nombre con versión y
     commit). Batería: 272 tests, ruff, mypy y `logsayer check` en verde.
-  - Pendiente para cerrar: revisión humana del gold set (`gold_reviewed_by` y
-    `gold_reviewed_at` siguen en `null` en los 9 casos). Implementación y baseline
-    listos; la casilla se marca cuando la persona confirme las referencias.
+  - Cierre 2026-12-23: gold set de los 9 casos revisado y confirmado por el responsable humano (Emilio Javier Aquino). Los 3 casos de tarea quedaron definidos por lectura directa de los docs (sin usar el buscador): `tarea-auditoria` -> `02_technical/audit_protocol.md`, `06_audits/audit_2026-10-02.md`, `03_process/plan_fase11_continuidad_observabilidad.md`; `tarea-hu20-git-check` y `tarea-hu19-rotacion` mantienen el gold propuesto (coincide con lo que se abriría de verdad). Baseline regenerado con índice al día en `benchmarks/reports/baseline_0.9.0_d270859.{json,md}`.
 
 - [ ] **HU-21 — Verificación de enlaces internos en docs** (determinista)
   - Depende de: D-07

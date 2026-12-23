@@ -8,7 +8,7 @@
     "02_technical/decisions.md",
     "03_process/merge-checklist.md"
   ],
-  "note": "Tarea real: criterios del plan, decisión D43 (solo lectura) y checklist de merge. Gold propuesto, pendiente de revisión humana.",
-  "gold_reviewed_by": null,
-  "gold_reviewed_at": null
+  "note": "Tarea real: criterios de HU-20 en el plan, decisión D43 (solo lectura) y checklist de merge como referencia operativa. Gold definido por lectura directa de los docs (sin usar el buscador); revisión humana confirmada por el responsable.",
+  "gold_reviewed_by": "Emilio Javier Aquino",
+  "gold_reviewed_at": "2026-12-23"
 }

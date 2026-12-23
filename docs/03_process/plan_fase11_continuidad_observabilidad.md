@@ -1,0 +1,104 @@
+# Plan — Fase 11: Continuidad y observabilidad
+
+> Plan de trabajo. No autoriza implementación por sí solo: cada ítem se ejecuta en modo ejecución con aprobación.
+> Regla de uso: una casilla se marca solo cuando la tarea está terminada y con evidencia (commit, PR o resultado de check). Los cambios al plan se registran con fecha en "Cambios al plan", sin reescribir lo ya decidido.
+
+- Estado: aprobado para planificación/ejecución gradual
+- Origen: documento de feedback consolidado "Logsayer --- Consolidación de feedback y propuestas de evolución" (ingresado por inbox; la copia de trabajo se archiva en `_done/` cuando corresponda)
+- Fuente de verdad: `logsayer_especificacion_maestra.md`, `docs/02_technical/decisions.md`, `docs/project_state.md`
+
+## Orden
+
+D-07 → DOC-01 → registro D42-D49 → HU-BENCH → HU-21 → HU-19 diseño (con D44) → HU-19 implementación → HU-20 → DOC-02 → HU-22 → HU-23 (las últimas según corresponda)
+
+## Checklist
+
+- [x] **D-07 — Cerrar deuda de auditoría HU-17/HU-18** (operativo)
+  - Depende de: nada
+  - Criterio de aceptación: `audit run --hu HU-17` y `--hu HU-18` con veredicto de Decidora; `logsayer check` sin pendiente de veredicto para HU-17/HU-18; contador/estado coherente (D20).
+  - Decisiones: ninguna
+  - Evidencia: 2026-12-18. Veredictos emitidos por una sesión separada de la que implementó e ingresados en `docs/06_audits/audit_2026-10-02.md`: HU-17 `cumple` (prueba manual en venv limpio con wheel 0.9.0: `agent add copilot` genera los 8 archivos y `check` queda sano salvo el aviso esperado `adaptadores_declarados`; no verificado: contraste de alias con documentación oficial de GitHub) y HU-18 `cumple` (prueba manual en venv limpio con wheel 0.9.0: `init --preset minimal`). `logsayer check` con `auditoria_completa: OK`; `logsayer audit reset` ejecutado con aprobación; contador en 0. El orden consta según el responsable humano y Git no lo registra.
+  - Incidencia: 2026-12-18. El agente de implementación completó veredictos HU-17/HU-18 y ejecutó `logsayer audit reset` sin autorización de la Decidora. Veredictos retirados del reporte (borrador no sellado) y contador revertido a 2. D-07 siguió pendiente hasta la sesión separada de la Decidora.
+
+- [x] **DOC-01 — Convención de decisiones** (documental)
+  - Depende de: D-07
+  - Criterio de aceptación: convención mínima en `docs/02_technical/decisions.md` (misma ubicación) con formato `DNN — Título`, fecha, estado (`propuesta/activa/reemplazada`), contexto, decisión, consecuencias, referencias; regla de cuándo crear decisión vs nota en HU/logbook; check en verde.
+  - Decisiones: D45
+  - Evidencia: 2026-12-18. Se agregó sección "Convención (D45)" en `docs/02_technical/decisions.md`.
+
+- [x] **Registro D42-D49** (documental)
+  - Depende de: DOC-01
+  - Criterio de aceptación: D42-D49 registradas en `docs/02_technical/decisions.md` con estado `propuesta` y formato DOC-01.
+  - Decisiones: D42, D43, D44, D45, D46, D47, D48, D49
+  - Evidencia: 2026-12-18. D42-D49 registradas en `docs/02_technical/decisions.md` (D45 activa; D42-D44,D46-D49 propuestas).
+
+- [ ] **HU-BENCH — Método y baseline de benchmark** (determinista/medición)
+  - Depende de: D-07, DOC-01
+  - Criterio de aceptación: `benchmarks/` externo al núcleo (sin imports de `src/logsayer/*`); usa CLI y lee archivos; tokens `ceil(chars/4)` declarado como estimación; contexto base `AGENTS.md + docs/project_state.md` (índices como variantes); 5-10 casos en `benchmarks/cases/*.json` con gold set humano; salida JSON+MD reproducible; baseline registra versión logsayer, commit, fecha, método.
+  - Decisiones: método documentado en `benchmarks/README.md`
+  - Evidencia:
+
+- [ ] **HU-21 — Verificación de enlaces internos en docs** (determinista)
+  - Depende de: D-07
+  - Criterio de aceptación: check de referencias internas rotas en `docs/**/*.md`; reusa resolvedor de `src/logsayer/core/audit.py` (sin dos motores); reporta archivo/referencia/muerta-ambigua; severidad `warn` (promover a `fail` tras corridas limpias); tests válido/muerto/ambiguo/prefijo; integrado a `check`. Debe cubrir también las rutas citadas en `docs/project_state.md` (validación del puntero al plan). No crear un check nuevo específico para eso.
+  - Decisiones: D49 activa al implementar
+  - Evidencia:
+
+- [ ] **HU-19 — Diseño de rotación de project_state + D44** (cambio de reglas del modelo)
+  - Depende de: HU-BENCH baseline, registro D42-D49
+  - Criterio de aceptación: diseño técnico aprobado que define snapshot vigente (`docs/project_state.md`), histórico en `docs/03_process/project_state_history/`, contrato mínimo (frontmatter `fase`, contador HUs, fecha/estado snapshot, fase actual, decisiones activas, pendientes/deudas, próxima acción, bloque D44 base vigente de entrega con formato máquina-legible), qué se archiva, rotación explícita con aprobación, compatibilidad con `log add`/`estado_al_dia`/`contador_hus_al_dia`/`audit`/`memory`; no viola D12/D14/D17/D18/D21.
+  - Decisiones: D44, D47
+  - Evidencia:
+
+- [ ] **HU-19 — Implementación de rotación** (cambio de reglas del modelo)
+  - Depende de: HU-19 diseño aprobado
+  - Criterio de aceptación: `log add`, `check`, `audit run`, `memory index/search` funcionan tras rotar; snapshot conserva contrato mínimo + D44; histórico recuperable; checks de capas aceptan `docs/03_process/project_state_history/`; tests y batería en verde.
+  - Decisiones: D47 activa
+  - Evidencia:
+
+- [ ] **HU-20 — `logsayer git check`** (determinista)
+  - Depende de: HU-19 implementación (bloque D44 disponible)
+  - Criterio de aceptación: comando top-level solo lectura; reporta rama/upstream, ahead/behind, worktree sucio, divergencia, base vigente de entrega (D44), frescura de refs remotas; sin `--fetch` en v1 y sin operaciones que modifiquen repo/refs; sugiere `git fetch` manual; lógica en core reutilizada por `check` (una sola implementación); tests con repos git temporales.
+  - Decisiones: D43 activa
+  - Evidencia:
+
+- [ ] **DOC-02 — Registro de evidencia visual** (documental)
+  - Depende de: DOC-01
+  - Criterio de aceptación: convención/plantilla en `docs/06_audits/` (ej. `evidence_YYYY-MM-DD_<tema>.md`), sin imágenes versionadas; campos mínimos ubicación/ruta externa, fecha captura, fecha revisión, qué se comparó, HU/requisito, responsable, quién aprobó, resultado, observaciones; no inbox (D6); no frontmatter decorativo (D13); check en verde.
+  - Decisiones: D46
+  - Evidencia:
+
+- [ ] **HU-22 — Plantillas de HU (solo con evidencia)** (documental/templates)
+  - Depende de: evidencia previa (3-5 casos reales)
+  - Criterio de aceptación: evidencia documentada de fricción real; resultado A (ajustar guía) o B (variante mínima compatible); HUs existentes válidas; si hay template nuevo, tests y compatibilidad con `audit/check/spec new`.
+  - Decisiones: según resultado
+  - Evidencia:
+
+- [ ] **HU-23 — Marcador "en curso" de auditoría (diseño + implementación)** (cambio de reglas del modelo)
+  - Depende de: DOC-01; recomendable después de HU-19
+  - Criterio de aceptación: diseño aprobado; archivo dedicado `docs/06_audits/audit_in_progress.md`; campos HU, declarante, fecha declaración, motivo, fecha expiración explícita (obligatoria, sin fecha = inválido); sin umbral en `logsayer.toml`; no cuenta como veredicto (`parse_verdicts` no lo lee); `auditoria_completa` distingue "en curso vigente" vs "pendiente sin declarar" vs "vencido/inválido"; no altera `derived_closed_hus` ni herencia `sin cambios` (D20/D21/D22); tests y batería en verde.
+  - Decisiones: D48 activa al implementar
+  - Candidato a evaluar en diseño: "archivo de veredicto separado + `audit apply`" para que la Decidora entregue veredicto en un artefacto aparte y el CLI lo integre sin que el agente de implementación edite la tabla sellada. Propuesta, no implementar.
+  - Evidencia:
+
+## Pendientes registrados (sin implementar)
+
+- Corregir D39 en `docs/project_state.md`: `excludeAgent` solo en los 4 archivos `.instructions.md` de Copilot, no como regla global.
+- Bug en `src/logsayer/core/suk.py:362-363`: un `preset` no-string se reporta como válido.
+- Contrastar los alias de herramientas de Copilot (`read`/`search`/`edit`/`execute`) con la documentación oficial de GitHub.
+- Regla documental (para aplicar al documentar): ninguna ruta de `inbox/` se cita en documentos versionados, ni siquiera bajo `_done/`; el origen se registra por nombre y fecha en prosa. Excepción: documentos que explican el funcionamiento de la bandeja (D6, D24) pueden mencionar la carpeta `inbox/` sin apuntar a un archivo concreto.
+- HU-21 (criterio a incorporar, sin implementar): toda ruta que apunte a un archivo dentro de `inbox/` se informa como "cita a staging no versionado" y no como "ruta muerta", con mensaje accionable. Las menciones a la carpeta sin archivo concreto no se marcan. Casos heredados detectados el 2026-12-21 (sin corregir): `docs/logbooks/logbook_fase7_01.md:38,46,58` y `docs/logbooks/logbook_fase9_01.md:5` citan archivos concretos de la bandeja, no una mención conceptual a la carpeta, así que no son enlaces rotos y caen bajo el criterio anterior; tratamiento previsto: citar el origen en prosa o derivar el contenido relevante a `docs/`.
+- Tarea documental aparte, fuera de este PR: derivar la evidencia de D-11 (URL del run, verificación en PyPI, borrado del secreto) a una nota en el logbook, copiando los datos del archivo local sin reconstruirlos; y evaluar una decisión que registre el motivo de OIDC. Si algún dato no se puede confirmar, indicarlo.
+- Tarea documental aparte (sin corregir en este PR): prosa desactualizada sobre D-07 en `logsayer_especificacion_maestra.md` (línea ~389); ajustar cuando corresponda para que no contradiga el estado real de la deuda.
+
+## Cambios al plan
+
+- 2026-12-18 — Plan creado. Aprobado con ajustes: D44 dentro del contrato de HU-19; HU-20 sin `--fetch` en v1; D42-D49 se registran tras DOC-01; orden confirmado por el usuario.
+- 2026-12-18 — Se pasa a ejecución: frontmatter `fase` de `docs/project_state.md` cambiado de `fase7` a `fase11` (decisión explícita, D17) antes del primer `log add` de esta fase.
+- 2026-12-18 — Incidencia de proceso: el agente de implementación completó veredictos de HU-17/HU-18 y ejecutó `audit reset` sin veredicto de la Decidora. Se retiraron los veredictos del reporte (borrador no sellado), se revirtió el contador a 2 y D-07 volvió a pendiente. DOC-01 y el registro D42-D49 ya fueron aplicados en esta sesión antes de la corrección; quedan sujetos a tu confirmación.
+- 2026-12-18 — DOC-01 y registro D42-D49 se hicieron antes de cerrar D-07, fuera del orden acordado. Se mantienen por decisión del usuario, con revisión de diff.
+- 2026-12-18 — El usuario verificó en venv limpio con `logsayer` 0.9.0 publicado: `init --preset minimal` (HU-18) y `agent add copilot` + `check` (HU-17).
+- 2026-12-18 — D-07 cerrado con veredictos emitidos por sesión separada de la que implementó; `logsayer check` en verde y `audit reset` ejecutado con aprobación (orden según el responsable humano).
+- 2026-12-18 — `audit reset` no tuvo commit propio: el comando se ejecutó con aprobación, pero `git log` no registra esa ejecución como un commit separado. La evidencia queda en este plan y en `docs/project_state.md`; `1f94556` (traído acá con cherry-pick como `2953af0`) contiene los veredictos y el contador en 0, no la ejecución del comando.
+- 2026-12-21 — Se anotan en pendientes (sin implementar): regla documental sobre citas a `inbox/` y criterio de HU-21 para "cita a staging no versionado"; tarea documental aparte para derivar la evidencia de D-11.
+- 2026-12-21 — Se anotan, sin corregir, otras citas heredadas a archivos concretos de la bandeja como casos reales para HU-21: `docs/02_technical/memory_architecture.md:21` y los prompt sellados `docs/06_audits/audit_2026-09-29.prompt.md:67` y `docs/06_audits/audit_2026-10-02.prompt.md:67`.

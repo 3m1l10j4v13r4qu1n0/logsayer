@@ -1,5 +1,5 @@
 ---
-fase: fase7
+fase: fase11
 ---
 # Estado del proyecto — logsayer
 
@@ -11,6 +11,9 @@ fase: fase7
 HU-18) fue la última con diseño escrito y superficie sin implementar; cerró el
 ciclo. La 10 (frontmatter extendido) sigue desplazada a propósito: solo entra si
 duele.
+
+- **Fase 11 (en curso, planificación/ejecución gradual):** Continuidad y observabilidad. Plan: `docs/03_process/plan_fase11_continuidad_observabilidad.md`. Próxima acción: HU-BENCH (método y baseline). Avance: D-07 cerrado con veredictos de la Decidora en sesión separada (HU-17/HU-18 `cumple` en `audit_2026-10-02.md`), contador reseteado a 0; DOC-01 y registro D42-D49 aplicados y confirmados.
+- **Snapshot actualizado (2026-12-21):** correcciones de redacción autorizadas por el responsable humano en D40/D41 y en las filas HU-17/HU-18 del reporte del 2026-10-02; sin cambio de veredictos.
 
 - **Versión:** 0.9.0 publicada en PyPI el 2026-10-07 por el job de CI con
   **Trusted Publishing (OIDC)** (tag `v0.9.0` en `0e98fd4`, run `37656894490`):
@@ -25,20 +28,18 @@ duele.
   checks de Suk, los 5 de Fremen, el frontmatter `fase:` + aviso de `log add`, el
   bloque `tags:` de `doc new`, Copilot con 8 archivos, y las fases 8 y 9 enteras)
   — y **D-11** — Trusted Publishing (OIDC), cerrada con el release 0.9.0 el mismo día.
-  El detalle vive en `inbox/feedback_deudas_auditoria.md`.
-- **Feedback de README** (`inbox/feedback_README.md`, 2026-10-05) aplicado en
+  El detalle quedó registrado en la cola local de deudas de auditoría (feedback de deudas, 2026-10-05; no versionada).
+- **Feedback de README** (feedback de README, 2026-10-05; no versionado) aplicado en
   PR #27: roadmap reordenado, disclaimer al final, quick start limpio, fila
   `audit run --hu`, candidatos de `doc route` sin el prefijo de capa repetido.
   De esa fila solo quedaba la regeneración del ejemplo, que es D-10 (cerrada).
 
 Pendientes, en orden:
 
-1. **D-07** — fila sin cerrar de HU-17 en el reporte del 2026-10-02
-   (`auditoria_completa` avisa: HU-17 y HU-18 sin veredicto); resolver con
-   `audit run --hu HU-17` y `--hu HU-18` + veredicto de la Decidora.
+1. **Fase 11** — HU-BENCH (método y baseline), según plan.
 2. Fase 10 (frontmatter extendido) — desplazada, solo si duele.
 
-La cola vive en `inbox/feedback_deudas_auditoria.md` y `inbox/feedback_README.md`.
+Las deudas D-01 a D-13 están cerradas según la documentación versionada. La cola local de feedback conserva una referencia histórica de D-07 bajo «Deudas abiertas», pendiente de actualizar. No quedan deudas abiertas vigentes en docs (revisión: 2026-12-21).
 
 > El campo `fase` del frontmatter de arriba es el identificador de la fase: es lo
 > que `logsayer log add` convierte en el nombre del logbook. Solo se acepta un
@@ -91,15 +92,15 @@ La cola vive en `inbox/feedback_deudas_auditoria.md` y `inbox/feedback_README.md
 
 ## HUs cerradas desde la última auditoría
 
-2
+0
 
 Auditoría del **2026-10-02** aprobada y contador reseteado a 0 (venían 3 HUs
 desde el 2026-09-29: HU-14, HU-15 y HU-16). Desde el reset cerraron **HU-17**, el
 adaptador de Copilot (D-07), y **HU-18**, los presets de proyecto (D-08), que
 cerró la fase 7.
 
-El reporte del 2026-10-02 selló 16 HUs y su tabla está completa, así que
-`auditoria_completa` avisa por HU-17 y HU-18 hasta la próxima corrida: es D20
-funcionando — el alcance es la tabla sellada, no el directorio — y no un hueco.
-Umbral 3: falta 1 HU para que la Decidora vuelva a correr, y HU-19 sería la que
-la dispare.
+El reporte del 2026-10-02 tuvo un alcance sellado original de 16 HUs; la pasada
+puntual de D-07 agregó después HU-17 y HU-18, y la tabla tiene 18 filas hoy.
+`auditoria_completa` está en OK (D20: el alcance es la tabla sellada, no el
+directorio).
+Umbral 3: faltan 3 HUs para proponer auditoría (coherente con `logsayer audit status`).

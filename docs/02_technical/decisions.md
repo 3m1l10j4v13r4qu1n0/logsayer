@@ -1,11 +1,19 @@
 # Decisiones técnicas — logsayer
 
-Fecha: 2026-10-02 · Estado: vigente
+Fecha: 2026-12-18 · Estado: vigente
 
 ## Resumen
 
 Registro vivo de las decisiones de arquitectura activas. Cada una tiene su porqué en la
 bitácora; acá queda solo la referencia y su estado.
+
+## Convención (D45)
+
+- **Ubicación única:** este archivo (`docs/02_technical/decisions.md`). No se crea otra ubicación para decisiones.
+- **Formato mínimo por decisión:** `## DNN — Título`, luego `Fecha`, `Estado` (`propuesta` / `activa` / `reemplazada`), `Contexto`, `Decisión`, `Consecuencias`, `Referencias` (HU/commit/doc/bitácora).
+- **Cuándo crear decisión:** cuando cambia un contrato, regla o comportamiento observable del proyecto, o cuando se resuelve una ambigüedad de arquitectura que otros van a necesitar recordar.
+- **Cuándo NO crear decisión:** cuando es un detalle local y reversible dentro de una HU; alcanza con nota en la HU o en la bitácora.
+- **Evolución:** una decisión propuesta pasa a `activa` al implementarse/aprobarse; si se la reemplaza, se marca `reemplazada` y se referencia la decisión nueva. No se reescribe la historia: se agrega.
 
 ## D1. Un motor único + adaptadores finos (spec §6)
 
@@ -189,7 +197,7 @@ Los cuatro `.instructions.md` llevan `excludeAgent: "code-review"`. Los roles de
 
 La Decidora tiene que escribir la tabla de veredictos, así que el perfil de Copilot declara `edit` sobre su archivo. Declarar menos de lo que el prompt exige es la clase de defecto que D24 prohíbe, y es **exactamente** lo que encontró la auditoría del 2026-10-02 en `templates/adapters/claude/truthsayer.md.j2`, cuyo `tools:` no incluye `Write` ni `Edit` mientras su línea 24 dice que escribe la tabla. Eso no se arregla de paso acá: es otro adaptador, otra herramienta y otra HU, y quedó con fila propia (D-12) en la cola. Mezclarlo en el PR del adaptador nuevo habría hecho la revisión de D-07 más difícil de leer y la deuda más difícil de fechar.
 
-*Referencias: bitácora fase 3 del 2026-10-02, spec §6 (documentación oficial de GitHub Copilot: `custom-agents-configuration`, `create-custom-agents`, `custom-instructions-support`) y fila D-07 de `inbox/feedback_deudas_auditoria.md`.*
+*Referencias: bitácora fase 3 del 2026-10-02, spec §6 (documentación oficial de GitHub Copilot: `custom-agents-configuration`, `create-custom-agents`, `custom-instructions-support`) y fila D-07 del feedback de deudas de auditoría, 2026-10-05, cola local no versionada.*
 
 ## D41. `adaptadores_declarados` mide el conjunto de archivos del adaptador, no cada archivo
 
@@ -197,4 +205,76 @@ El check avisa cuando un nombre de `[adapters] enabled` está en `SUPPORTED` per
 
 Lo que sí se avisa, en orden: un nombre fuera de `SUPPORTED` no tiene nada que ejecutar y por eso corta antes de mirar archivos; después, los nombres declarados sin ningún archivo. Ninguna de las dos ramas corrige, como todo lo demás en Suk.
 
-*Referencias: HU-18, spec §4, y la fila D-08 de `inbox/feedback_deudas_auditoria.md`.*
+*Referencias: HU-18, spec §4, y la fila D-08 del feedback de deudas de auditoría, 2026-10-05, cola local no versionada.*
+
+## D42 — Missionaria Protectiva no se implementa como subsistema/capa
+
+- Fecha: 2026-12-18
+- Estado: propuesta
+- Contexto: el feedback consolidado de evolución propuso un subsistema "Missionaria Protectiva" con memoria estructurada/event sourcing/Git Observer. Logsayer ya tiene Otras Memorias (`memory search`, índice regenerable) y roles definidos; crear otro subsistema ahora adelantaría complejidad sin evidencia.
+- Decisión: Missionaria Protectiva no se implementa ahora ni como subproyecto ni como capa. Las ideas útiles se reparten: recuperación selectiva queda en Otras Memorias (`memory search`); observación Git queda en un comando propio (`logsayer git check`, HU-20). Cualquier SQLite/JSON futuro, si existe, será un índice/proyección regenerable desde `.md` detrás de `memory search`, y solo si el benchmark lo justifica.
+- Consecuencias: no se abre una sexta capa (D12) ni una fuente de verdad paralela a Markdown (D14). La complejidad de memoria estructurada queda condicionada a evidencia del benchmark.
+- Referencias: plan `docs/03_process/plan_fase11_continuidad_observabilidad.md`, documento de feedback consolidado (fase 11), D12, D13, D14.
+
+## D43 — `logsayer git check` es determinista y de solo lectura
+
+- Fecha: 2026-12-18
+- Estado: propuesta
+- Contexto: se necesita observabilidad de Git (commits sin subir, ahead/behind, worktree sucio, divergencia, base vigente de entrega) sin confundir observación con aprobación.
+- Decisión: `logsayer git check` será un comando top-level, determinista, de solo lectura. No modifica el repo ni refs remotas. No ejecuta push/pull/reset/checkout/merge/rebase/commit/tag. Sin `--fetch` en v1; el comando informa frescura de refs remotas y sugiere `git fetch` manual.
+- Consecuencias: la salida debe distinguir dato observado de interpretación; un commit no implica aprobación de HU. La implementación debe reutilizar una sola lógica de core para CLI/check.
+- Referencias: plan fase 11, HU-20, D42.
+
+## D44 — La base vigente de la entrega se declara en `project_state.md`
+
+- Fecha: 2026-12-18
+- Estado: propuesta
+- Contexto: HU-20 necesita comparar el trabajo local contra una base de entrega declarada, pero D13 prohíbe campos decorativos.
+- Decisión: la base vigente de la entrega se declara en `docs/project_state.md` como bloque consumible por máquina, con formato fijo definido en el diseño de HU-19. Solo incluye campos que un comando/proceso consuma.
+- Consecuencias: el diseño de HU-19 debe incluir este bloque en el contrato mínimo del snapshot. HU-20 depende de ese contrato y no implementa su propio formato paralelo.
+- Referencias: plan fase 11, HU-19 diseño, HU-20, D13, D17.
+
+## D45 — Convención de decisiones en `docs/02_technical/decisions.md`
+
+- Fecha: 2026-12-18
+- Estado: activa
+- Contexto: el feedback pidió un registro de decisiones; el proyecto ya usa `docs/02_technical/decisions.md` (D1-D41) pero no tenía convención explícita.
+- Decisión: se mantiene una única ubicación (`docs/02_technical/decisions.md`). Cada decisión nueva usa formato mínimo: título DNN, fecha, estado (`propuesta`/`activa`/`reemplazada`), contexto, decisión, consecuencias y referencias. Se crea decisión cuando cambia contrato/regla/comportamiento observable o se resuelve ambigüedad de arquitectura; si es detalle local reversible de una HU, basta nota en HU/logbook.
+- Consecuencias: evita duplicar fuentes de verdad. Las decisiones D42-D49 se registran con este formato.
+- Referencias: DOC-01, plan fase 11.
+
+## D46 — Registro de evidencia visual en `docs/06_audits/`
+
+- Fecha: 2026-12-18
+- Estado: propuesta
+- Contexto: faltaba un lugar para referenciar evidencia visual sin versionar imágenes.
+- Decisión: la evidencia visual se registra en `docs/06_audits/` como documento Markdown referenciable (ej. `evidence_YYYY-MM-DD_<tema>.md`), sin imágenes versionadas en el repo. Campos mínimos: ubicación/ruta externa, fecha captura, fecha revisión, qué se comparó, HU/requisito, responsable, quién aprobó, resultado, observaciones. No pasa por inbox/ ni agrega frontmatter decorativo.
+- Consecuencias: la evidencia queda trazable pero liviana. Si más adelante se automatiza, recién ahí se evaluará metadata consumible por comando (D13).
+- Referencias: DOC-02, plan fase 11, D6, D13.
+
+## D47 — Rotación de `project_state.md` con snapshot vigente e histórico
+
+- Fecha: 2026-12-18
+- Estado: propuesta
+- Contexto: `project_state.md` puede crecer y reescribirse mucho; hace falta reducir costo sin perder trazabilidad.
+- Decisión: diseñar e implementar una rotación con snapshot vigente (`docs/project_state.md`) e histórico en `docs/03_process/project_state_history/`. El snapshot conserva el contrato mínimo que consumen `log add`, `check` y `audit` (incluye `fase`, contador HUs, fecha/estado snapshot, fase actual, decisiones activas, pendientes/deudas, próxima acción y bloque D44). El histórico no es Capa 2 vigente.
+- Consecuencias: HU-19 es diseño primero. La rotación no puede romper D17/D20/D21 ni ocultar información necesaria para auditoría.
+- Referencias: HU-19, plan fase 11, D17, D18, D20, D21, D44.
+
+## D48 — "En curso" de auditoría como marcador separado, no veredicto
+
+- Fecha: 2026-12-18
+- Estado: propuesta
+- Contexto: hay avisos de auditoría que no se pueden resolver inmediatamente, pero convertir "en curso" en veredicto taparía deuda.
+- Decisión: "en curso" será un marcador operativo separado de la tabla de veredictos, en archivo dedicado `docs/06_audits/audit_in_progress.md`. Cada marcador tendrá HU, declarante, fecha declaración, motivo y fecha de expiración explícita. Si falta la fecha de expiración, el marcador es inválido. No cuenta como veredicto ni altera `derived_closed_hus` ni herencia `sin cambios`.
+- Consecuencias: `parse_verdicts` no debe tratarlo como cubierto. `auditoria_completa` debe distinguir pendiente declarado en curso vigente, pendiente sin declarar y vencido/inválido. Sin umbral en `logsayer.toml` (D13).
+- Referencias: HU-23, plan fase 11, D20, D21, D22.
+
+## D49 — Un solo resolvedor de citas/rutas internas
+
+- Fecha: 2026-12-18
+- Estado: propuesta
+- Contexto: `core/audit.py` ya resuelve citas de rutas con manejo de muertas/ambiguas; HU-21 necesita verificación de links internos en docs.
+- Decisión: extraer/reusar una interfaz compartida del resolvedor existente para que auditoría y checks usen la misma política de resolución y reporte de ambigüedad. No crear dos motores con reglas distintas.
+- Consecuencias: HU-21 puede ampliar recorrido de archivos, pero no la semántica de resolución. Cambios de política se hacen en un solo lugar.
+- Referencias: HU-21, `src/logsayer/core/audit.py`, plan fase 11.

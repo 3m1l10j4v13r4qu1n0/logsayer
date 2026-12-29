@@ -24,9 +24,10 @@
   y bloque `## Fuente` cuando viene de un archivo. Con `--from`, mueve el
   original a `inbox/_done/`. Las HU siguen usando `spec new` (spec §5).
 - Alias de rol `logsayer mentat doc route` / `logsayer mentat doc new` (spec §13).
-- Permisos `doc route*` y `doc new*` en los dos `mentat.md.j2`, y la instrucción
-  de derivar en `mentat.md.j2` (opencode y Claude Code). **Reencuadrado por
-  HU-14:** cada adaptador declara la restricción con la unidad que su herramienta
+- Permisos `doc route*` y `doc new*` en las plantillas
+  `src/logsayer/templates/adapters/*/mentat.md.j2`, y la instrucción de derivar
+  en `src/logsayer/templates/adapters/*/mentat.md.j2` (opencode y Claude Code).
+  **Reencuadrado por HU-14:** cada adaptador declara la restricción con la unidad que su herramienta
   soporta. En opencode es el bloque `permissions:` con reglas `shell`/`allow`.
   En Claude Code el frontmatter de subagente solo da `tools` como allowlist de
   nombres de herramienta, y las reglas por recurso son de sesión, no de

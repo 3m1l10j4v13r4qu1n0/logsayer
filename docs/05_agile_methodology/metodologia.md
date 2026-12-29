@@ -6,7 +6,7 @@ Cómo se trabaja en este repo con agentes de IA coordinados por logsayer (Capa 5
 
 1. **Apertura** — el agente lee solo `docs/project_state.md` (Capa 2). No relee los logbooks completos ni el roadmap.
 2. **Chequeo de auditoría** — si el contador supera el umbral (`audit_threshold_hus = 3`), se propone auditoría antes de tomar tarea nueva.
-3. **Trabajo** — se trabaja la HU leyendo solo su carpeta en `docs/04_user_stories/`; la bitácora solo bajo demanda (vía `00_index.md`).
+3. **Trabajo** — se trabaja la HU leyendo solo su carpeta en `docs/04_user_stories/`; la bitácora solo bajo demanda (vía `docs/logbooks/00_index.md`).
 4. **Cierre / commit** — con aprobación previa del usuario: snapshot de estado (sobrescribe) + entrada de logbook (append).
 5. **Auditoría** — `logsayer audit run` genera estructura + prompt; la Decidora compara `04_user_stories` contra el código; resultado en `06_audits/`.
 

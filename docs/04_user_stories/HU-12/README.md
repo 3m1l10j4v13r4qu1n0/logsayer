@@ -47,7 +47,8 @@
 5. **Una cita muerta o ambigua bloquea la herencia.** El CLI la reporta en el
    brief y `sin cambios` no se concede: una HU que apunta a un archivo que ya no
    existe tiene algo que decir, y heredarle el veredicto lo taparía. La ambigua
-   tampoco se resuelve al azar — `mentat.md.j2` está en `adapters/opencode/` y en
+   tampoco se resuelve al azar — la plantilla
+   `src/logsayer/templates/adapters/*/mentat.md.j2` está en `adapters/opencode/` y en
    `adapters/claude/`, y elegir el primer hit puede mandar a la Decidora al
    archivo equivocado con toda confianza.
 6. **`auditoria_completa` es `warn`.** Un reporte a medio llenar es un estado

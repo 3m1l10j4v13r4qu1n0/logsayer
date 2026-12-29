@@ -18,7 +18,7 @@ una sexta capa: no reemplaza las 5 capas, las indexa.
 
 ## Fuente
 
-- Origen: `inbox/_done/feelback_agente_grafo_memoria_motor_memoria_2026_09_28.md` (recibido el 2026-09-28)
+- Origen: feedback externo «feelback_agente_grafo_memoria_motor_memoria_2026_09_28.md» (recibido el 2026-09-28 en la bandeja de entrada local; no se versiona, D6)
 - Adaptación: el documento de origen propone 13 fases de roadmap y un índice en la raíz
   de `docs/`. Se corrigieron tres premisas suyas; ver "Lo que no se toma".
 

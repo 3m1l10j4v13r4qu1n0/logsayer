@@ -118,7 +118,8 @@ archivo, el brief la muestra como tal y la HU no hereda el veredicto. Una HU que
 apunta a algo que ya no existe tiene algo que decir, y heredarle el veredicto lo
 taparía.
 
-La ambigüedad no se resuelve al azar. `mentat.md.j2` existe en
+La ambigüedad no se resuelve al azar. La plantilla
+`src/logsayer/templates/adapters/*/mentat.md.j2` existe en
 `adapters/opencode/` y en `adapters/claude/`, y elegir el primer hit puede mandar a la
 Decidora a auditar el archivo equivocado con toda confianza. Se reporta como ambigua
 —con la instrucción de alcanzar la que corresponda— y no se resuelve.

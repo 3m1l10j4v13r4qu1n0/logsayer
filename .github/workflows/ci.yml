@@ -35,3 +35,52 @@ jobs:
         run: ruff check src tests
       - name: mypy
         run: mypy src
+
+  enlaces:
+    name: Enlaces internos (repo e init limpio)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v5
+      - name: Instalar el proyecto
+        run: uv pip install --system -e .
+      - name: Verificar enlaces_internos en el repo y en un init limpio
+        run: |
+          python - <<'PY'
+          import pathlib
+          import subprocess
+          import sys
+          import tempfile
+
+          def check_in(cwd: pathlib.Path, label: str) -> None:
+              proc = subprocess.run(
+                  ["logsayer", "check"],
+                  cwd=cwd,
+                  capture_output=True,
+                  text=True,
+              )
+              sys.stdout.write(proc.stdout)
+              sys.stderr.write(proc.stderr)
+              sys.stdout.flush()
+              sys.stderr.flush()
+              if proc.returncode != 0:
+                  sys.exit(f"{label}: `logsayer check` salio con {proc.returncode}")
+              if "enlaces_internos: OK" not in proc.stdout:
+                  if proc.stdout and not proc.stdout.endswith("\n"):
+                      print()
+                  print(
+                      f"::warning::{label}: no se encontro 'enlaces_internos: OK' "
+                      "en la salida",
+                      flush=True,
+                  )
+
+          check_in(pathlib.Path.cwd(), "repo")
+          with tempfile.TemporaryDirectory() as tmp:
+              subprocess.run(
+                  ["logsayer", "init", "demo-limpio"], cwd=tmp, check=True
+              )
+              check_in(pathlib.Path(tmp) / "demo-limpio", "init limpio")
+          PY

@@ -13,10 +13,12 @@ auditable"— a un artefacto que se puede diffear sin LLM.
 
 from __future__ import annotations
 
+import posixpath
 import re
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
+from typing import Literal
 
 from jinja2 import Environment, PackageLoader, select_autoescape
 
@@ -63,6 +65,9 @@ _HU_RE = re.compile(r"^HU-\d+$")
 _EMPTY = "—"
 _ROW_RE = re.compile(r"^\|\s*(HU-\d+)\s*\|\s*([^|]*?)\s*\|")
 _REPORT_DATE_RE = re.compile(r"^audit_(\d{4}-\d{2}-\d{2})")
+
+
+Resolution = Literal["resolved", "dead", "ambiguous", "staging"]
 
 
 class AuditError(Exception):
@@ -186,10 +191,21 @@ def _latest(root: Path, *, sealed_only: bool) -> Path | None:
     for report in reports:
         if not sealed_only:
             return report
-        text = report.read_text(encoding="utf-8")
-        if has_worklist(text) and parse_verdicts(text):
+        if is_sealed(report):
             return report
     return None
+
+
+def is_sealed(path: Path) -> bool:
+    """Predicado de sello de un reporte: tiene worklist y al menos un veredicto.
+
+    Es el criterio que usa `sealed_audit()` (a través de `_latest`), pero
+    aplicado al archivo recibido sin seleccionar el más reciente. Un reporte
+    previo a la fase 9 (lista en prosa, sin tabla de worklist) o un andamiaje
+    recién scaffoldeado devuelven False.
+    """
+    text = path.read_text(encoding="utf-8")
+    return has_worklist(text) and bool(parse_verdicts(text))
 
 
 def hu_ids(root: Path) -> list[str]:
@@ -202,6 +218,82 @@ def hu_ids(root: Path) -> list[str]:
         for path in stories.glob("HU-*")
         if path.is_dir() and _HU_RE.fullmatch(path.name)
     )
+
+
+def backtick_citations(text: str) -> list[str]:
+    """Citas entre backticks según `_CITED_RE` (`.md`, `.py`, `.toml`, `.j2`).
+
+    Una sola definición del patrón para auditoría y para el check de enlaces
+    (D49); cada consumidor decide desde qué líneas/texto extraerla.
+    """
+    return _CITED_RE.findall(text)
+
+
+def _is_staging_file(root: Path, rel: Path, target: str) -> bool:
+    """Archivo concreto dentro de `inbox/` (incluye `_done/`), no la carpeta.
+
+    La carpeta `inbox/` a secas, un directorio existente y el `.gitignore` que
+    la hace funcionar no son citas a un archivo de staging.
+    """
+    parts = rel.parts
+    if len(parts) < 2 or parts[0] != "inbox":
+        return False
+    if target.endswith("/") or rel.name == ".gitignore":
+        return False
+    full = root / rel
+    return not (full.exists() and full.is_dir())
+
+
+def resolve_one(
+    root: Path,
+    cited: str,
+    *,
+    relative_to: Path | None = None,
+) -> tuple[Resolution, Path]:
+    """Clasifica una ruta ya extraída: `(resolved|dead|ambiguous|staging, path)`.
+
+    Motor único de resolución (D49) compartido por `cited_paths()` y el check
+    `enlaces_internos`: quien llama decide qué extrae, acá vive la política.
+
+    - `relative_to=None` (backticks): busca en `CITATION_ROOTS` desde la raíz.
+      Más de un hit es `"ambiguous"` y no se elige uno al azar.
+    - `relative_to` dado (links Markdown, directorio del archivo relativo a
+      `root`): normaliza contra ese directorio y **no** consulta
+      `CITATION_ROOTS`. Una ruta que sube fuera de la raíz del proyecto es
+      `"dead"`.
+    - `"staging"`: archivo concreto bajo `inbox/` (exista o no en este working
+      tree, porque `inbox/` no se versiona). En `dead`, `path` es el candidato
+      normalizado, para que el llamador pueda reportarlo o filtrarlo.
+    """
+    if relative_to is not None:
+        norm = posixpath.normpath(
+            posixpath.join(relative_to.as_posix(), cited)
+        )
+        rel = Path(norm)
+        if norm == ".." or norm.startswith("../") or rel.is_absolute():
+            return "dead", rel
+        if _is_staging_file(root, rel, cited):
+            return "staging", rel
+        if (root / rel).exists():
+            return "resolved", rel
+        return "dead", rel
+
+    hits = [
+        Path(f"{prefix}{cited}")
+        for prefix in CITATION_ROOTS
+        if (root / f"{prefix}{cited}").exists()
+    ]
+    if len(hits) > 1:
+        return "ambiguous", Path(cited)
+    if hits:
+        found = hits[0]
+        if _is_staging_file(root, found, cited):
+            return "staging", found
+        return "resolved", found
+    candidate = Path(posixpath.normpath(cited))
+    if _is_staging_file(root, candidate, cited):
+        return "staging", candidate
+    return "dead", candidate
 
 
 def cited_paths(
@@ -227,18 +319,22 @@ def cited_paths(
     resolved: list[Path] = []
     dead: list[str] = []
     ambiguous: list[str] = []
-    for cited in sorted(set(_CITED_RE.findall(text))):
-        hits = [
-            Path(f"{prefix}{cited}")
-            for prefix in CITATION_ROOTS
-            if (root / f"{prefix}{cited}").exists()
-        ]
-        if not hits:
-            dead.append(cited)
-        elif len(hits) > 1:
+    for cited in sorted(set(backtick_citations(text))):
+        status, path = resolve_one(root, cited)
+        if status == "resolved":
+            resolved.append(path)
+        elif status == "ambiguous":
             ambiguous.append(cited)
+        elif status == "staging":
+            # Para auditoría el comportamiento no cambia: un archivo de
+            # `inbox/` que existe es dependencia resuelta y uno ausente es
+            # cita muerta. `staging` como aviso propio es del check de docs.
+            if (root / path).exists():
+                resolved.append(path)
+            else:
+                dead.append(cited)
         else:
-            resolved.append(hits[0])
+            dead.append(cited)
     return tuple(resolved), tuple(dead), tuple(ambiguous)
 
 

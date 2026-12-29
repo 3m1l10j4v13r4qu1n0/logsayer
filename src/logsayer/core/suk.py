@@ -449,6 +449,161 @@ def check_inbox(root: Path, config: LogsayerConfig) -> CheckResult:
     return warn("bandeja_entrada", detail)
 
 
+_MD_LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+_FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
+_LINK_TITLE_RE = re.compile(r"""^(\S+)(?:\s+["'].*["'])?$""")
+# Placeholders (<...>, {...}), globs (*) y NN/XX solo como segmentos delimitados
+# (HU-XX, _NN.md), nunca como subcadena de una palabra real.
+_PLACEHOLDER_RE = re.compile(
+    r"(<[^>]+>|\{[^}]*\}|\*|(?<![A-Za-z0-9])(?:NN|XX)(?![A-Za-z0-9]))"
+)
+_EXTERNAL_PREFIXES = ("http://", "https://", "mailto:", "ftp://", "//")
+
+# Reportes anteriores al worklist (formato en prosa) en los que is_sealed() da
+# False, pero sus backticks son ejemplos ilustrativos de esa pasada y no
+# enlaces del proyecto. No ampliamos is_sealed para eximirlos —eso eximiría a
+# cualquier reporte sin veredictos—: se excluye por nombre con su motivo.
+_EXCLUDED_LEGACY_REPORTS: frozenset[str] = frozenset(
+    {"docs/06_audits/audit_2026-09-27.md"}
+)
+
+# Rutas de diseño aprobadas y aún no implementadas que los docs citan entre
+# backticks. Excepción exclusiva de este check (no de auditoría).
+# D48 / HU-23: quitar esta entrada cuando HU-23 implemente el marcador.
+_PLANNED_LINK_ROUTES: frozenset[Path] = frozenset(
+    {Path("docs/06_audits/audit_in_progress.md")}
+)
+
+
+def _clean_link_target(raw: str) -> str | None:
+    """Limpia `(destino "título")` y `#ancla`; None si no se debe resolver."""
+    target = raw.strip()
+    match = _LINK_TITLE_RE.match(target)
+    if match:
+        target = match.group(1)
+    target = target.split("#", 1)[0]
+    if (
+        not target
+        or target.strip(".") == ""
+        or target.startswith(_EXTERNAL_PREFIXES)
+    ):
+        # `target.strip(".") == ""` cubre `.`, `..` y `...` (puntos suspensivos
+        # de `[texto](...)` usado como ejemplo de sintaxis, no como ruta).
+        return None
+    if _PLACEHOLDER_RE.search(target):
+        return None
+    return target
+
+
+def _doc_references(text: str) -> list[tuple[int, str, str]]:
+    """Lista `(línea, kind, target)` fuera de bloques fenced.
+
+    Saltea las líneas fenced sin recontar: `línea` es siempre el número de
+    línea original del archivo. El cierre exige el mismo carácter de la
+    apertura, largo mayor o igual al de apertura y ningún carácter que no sea
+    el del fence (salvo blancos alrededor): 3 backticks dentro de un fence
+    abierto con 4 backticks son contenido, no cierre (CommonMark).
+    """
+    fence: tuple[str, int] | None = None
+    refs: list[tuple[int, str, str]] = []
+    for line_no, line in enumerate(text.splitlines(), 1):
+        if fence is not None:
+            char, min_len = fence
+            stripped = line.strip()
+            if (
+                len(stripped) >= min_len
+                and stripped[0] == char
+                and set(stripped) == {char}
+            ):
+                fence = None
+            continue
+        fence_match = _FENCE_RE.match(line)
+        if fence_match:
+            token = fence_match.group(1)
+            fence = (token[0], len(token))
+            continue
+        for raw in audit.backtick_citations(line):
+            if _PLACEHOLDER_RE.search(raw):
+                continue
+            refs.append((line_no, "backtick", raw))
+        for raw in _MD_LINK_RE.findall(line):
+            cleaned = _clean_link_target(raw)
+            if cleaned is not None:
+                refs.append((line_no, "link", cleaned))
+    return refs
+
+
+def check_internal_links(root: Path) -> CheckResult:
+    """Referencias internas de `docs/**/*.md`, incluido `project_state.md`.
+
+    Un solo resolvedor con auditoría (`audit.resolve_one`, D49) y extracción
+    propia del check: backticks desde la raíz con `CITATION_ROOTS`, links
+    Markdown relativos al directorio del documento (sin `CITATION_ROOTS`).
+
+    Severidad `warn` en v1 (D7): nunca corta el flujo. Excepciones acotadas:
+    logbooks no informan `dead`/`ambiguous` (son historia editable solo en lo
+    vigente), reportes sellados y `.prompt.md` no informan nada, y los
+    comentarios de `_EXCLUDED_LEGACY_REPORTS` y `_PLANNED_LINK_ROUTES` acotan
+    las dos deudas puntuales ya registradas.
+    """
+    docs_dir = root / "docs"
+    if not docs_dir.is_dir():
+        return ok("enlaces_internos")
+
+    findings: list[str] = []
+    for path in sorted(docs_dir.rglob("*.md")):
+        rel = path.relative_to(root)
+        rel_posix = rel.as_posix()
+        if rel_posix in _EXCLUDED_LEGACY_REPORTS:
+            continue
+        if path.name.endswith(".prompt.md"):
+            continue
+        if rel.is_relative_to(L4_AUDITS) and audit.is_sealed(path):
+            continue
+        in_logbooks = rel.is_relative_to(L3_LOGBOOKS)
+
+        text = path.read_text(encoding="utf-8")
+        for line_no, kind, target in _doc_references(text):
+            if kind == "link":
+                status, candidate = audit.resolve_one(
+                    root, target, relative_to=rel.parent
+                )
+            else:
+                status, candidate = audit.resolve_one(root, target)
+            if status == "resolved":
+                continue
+            if status == "staging":
+                findings.append(
+                    f"{rel_posix}:{line_no} -> {target} "
+                    "(cita a staging no versionado)"
+                )
+                continue
+            if in_logbooks:
+                continue
+            if status == "dead" and candidate == Path("inbox"):
+                # Mención a la carpeta de bandeja sin archivo concreto: la
+                # bandeja es opcional y su ausencia ya la informa
+                # `bandeja_entrada` («sin bandeja (opcional)»).
+                continue
+            if status == "dead" and candidate in _PLANNED_LINK_ROUTES:
+                continue
+            reason = "ruta muerta" if status == "dead" else "cita ambigua"
+            findings.append(f"{rel_posix}:{line_no} -> {target} ({reason})")
+
+    if not findings:
+        return ok("enlaces_internos")
+    listing = "\n   - ".join(findings)
+    detail = (
+        f"{len(findings)} referencia(s) para revisar:\n"
+        f"   - {listing}\n"
+        "   → dead/ambiguous: corregí la ruta (backticks desde la raíz, links "
+        "relativos al documento)\n"
+        "   → staging: citá el origen por nombre y fecha en prosa o derivá su "
+        "contenido a docs/ (D6)"
+    )
+    return warn("enlaces_internos", detail)
+
+
 def run_suk(root: Path) -> list[CheckResult]:
     """Corre todos los chequeos del Suk Doctor en orden de severidad."""
     config = LogsayerConfig.load(root / "logsayer.toml")
@@ -466,4 +621,5 @@ def run_suk(root: Path) -> list[CheckResult]:
         check_hu_counter(root),
         check_preset_known(root),
         check_declared_adapters(root),
+        check_internal_links(root),
     ]

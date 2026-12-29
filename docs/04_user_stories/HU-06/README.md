@@ -1,7 +1,8 @@
 # HU-06 — Bandeja de entrada (`inbox/`) y su aviso en `check`
 
 > Fase 6 del roadmap (ingreso de documentos). Origen: feedback de usabilidad
-> `feelback_usabilidad_2026-09-25.md` (F1, F4, F6) — un documento externo que
+> (archivo «feelback_usabilidad_2026-09-25.md», recibido en la bandeja de entrada
+> local no versionada; F1, F4, F6) — un documento externo que
 > llega al proyecto no tiene lugar ni comando.
 
 ## Qué hay que construir

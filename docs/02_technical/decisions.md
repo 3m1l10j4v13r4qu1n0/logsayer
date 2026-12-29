@@ -83,7 +83,7 @@ El bloque `---` inicial es metadata: el header estándar se valida igual, en el 
 
 ## D17. La fase se declara; no se deduce de la prosa
 
-La fase de la bitácora es el campo `fase` del frontmatter de `docs/project_state.md`, y se valida como identificador (letras, dígitos, `-`, `_`, `.`) en vez de normalizarse. Antes `current_phase()` slugificaba la primera línea de la sección "Fase actual del roadmap", que es texto libre para humanos: "Fase 6 — ingreso de documentos, cerrada y mergeada…" terminó siendo el nombre permanente de un logbook que hubo que borrar a mano. El motivo es que **el valor se convierte en un nombre de archivo**: una frase no es un slug que se limpia, es una declaración inválida. Y si no hay fase declarada, `log add` lo dice en su salida en vez de particionar en silencio: la fase ausente es un pendiente visible, no un default. Es D13 aplicado al estado — un campo entra solo si un comando lo consume mecánicamente, y el que lo consume es la Reverenda Madre. *Referencia: `fix/phase-fase-explicita`, incidente del 2026-09-28 en `logbook_fase8_01.md`.*
+La fase de la bitácora es el campo `fase` del frontmatter de `docs/project_state.md`, y se valida como identificador (letras, dígitos, `-`, `_`, `.`) en vez de normalizarse. Antes `current_phase()` slugificaba la primera línea de la sección "Fase actual del roadmap", que es texto libre para humanos: "Fase 6 — ingreso de documentos, cerrada y mergeada…" terminó siendo el nombre permanente de un logbook que hubo que borrar a mano. El motivo es que **el valor se convierte en un nombre de archivo**: una frase no es un slug que se limpia, es una declaración inválida. Y si no hay fase declarada, `log add` lo dice en su salida en vez de particionar en silencio: la fase ausente es un pendiente visible, no un default. Es D13 aplicado al estado — un campo entra solo si un comando lo consume mecánicamente, y el que lo consume es la Reverenda Madre. *Referencia: `fix/phase-fase-explicita`, incidente del 2026-09-28 en `docs/logbooks/logbook_fase8_01.md`.*
 
 ## D18. El retriever lee el artefacto, no los documentos
 
@@ -273,8 +273,8 @@ Lo que sí se avisa, en orden: un nombre fuera de `SUPPORTED` no tiene nada que 
 ## D49 — Un solo resolvedor de citas/rutas internas
 
 - Fecha: 2026-12-18
-- Estado: propuesta
+- Estado: activa
 - Contexto: `core/audit.py` ya resuelve citas de rutas con manejo de muertas/ambiguas; HU-21 necesita verificación de links internos en docs.
 - Decisión: extraer/reusar una interfaz compartida del resolvedor existente para que auditoría y checks usen la misma política de resolución y reporte de ambigüedad. No crear dos motores con reglas distintas.
-- Consecuencias: HU-21 puede ampliar recorrido de archivos, pero no la semántica de resolución. Cambios de política se hacen en un solo lugar.
+- Consecuencias: HU-21 puede ampliar recorrido de archivos, pero no la semántica de resolución. Cambios de política se hacen en un solo lugar. Implementada en HU-21: `resolve_one` en `src/logsayer/core/audit.py` concentra la resolución (`resolved`/`dead`/`ambiguous`/`staging`); la extracción queda parametrizada por consumidor (`backtick_citations` para `cited_paths()` desde raíz con `CITATION_ROOTS`; backticks igual + links Markdown relativos al documento sin `CITATION_ROOTS` para el check `enlaces_internos`).
 - Referencias: HU-21, `src/logsayer/core/audit.py`, plan fase 11.

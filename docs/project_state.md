@@ -12,7 +12,7 @@ HU-18) fue la última con diseño escrito y superficie sin implementar; cerró e
 ciclo. La 10 (frontmatter extendido) sigue desplazada a propósito: solo entra si
 duele.
 
-- **Fase 11 (en curso, planificación/ejecución gradual):** Continuidad y observabilidad. Plan: `docs/03_process/plan_fase11_continuidad_observabilidad.md`. Próxima acción: HU-21 (verificación de enlaces internos en docs). Avance: D-07 cerrado con veredictos de la Decidora en sesión separada (HU-17/HU-18 `cumple` en `audit_2026-10-02.md`), contador reseteado a 0; DOC-01 y registro D42-D49 aplicados y confirmados; **HU-BENCH cerrada (2026-12-23)**: método v2, harness externo, 9 casos con gold revisado por el responsable humano y baseline regenerado con índice al día en `benchmarks/reports/baseline_0.9.0_d270859.{json,md}`.
+- **Fase 11 (en curso, planificación/ejecución gradual):** Continuidad y observabilidad. Plan: `docs/03_process/plan_fase11_continuidad_observabilidad.md`. Próxima acción: HU-21 (verificación de enlaces internos en docs). Avance: D-07 cerrado con veredictos de la Decidora en sesión separada (HU-17/HU-18 `cumple` en `docs/06_audits/audit_2026-10-02.md`), contador reseteado a 0; DOC-01 y registro D42-D49 aplicados y confirmados; **HU-BENCH cerrada (2026-12-23)**: método v2, harness externo, 9 casos con gold revisado por el responsable humano y baseline regenerado con índice al día en `benchmarks/reports/baseline_0.9.0_d270859.{json,md}`.
 - **Snapshot actualizado (2026-12-23):** HU-BENCH cerrada; gold de los 3 casos de tarea definido por lectura directa de docs (sin usar el buscador) y confirmado por el responsable humano.
 
 - **Versión:** 0.9.0 publicada en PyPI el 2026-10-07 por el job de CI con

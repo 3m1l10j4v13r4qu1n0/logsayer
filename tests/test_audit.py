@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -459,3 +460,124 @@ class TestPasadaAislada:
         _hu(repo, "HU-01")
         with pytest.raises(audit.AuditError):
             audit.run_audit(repo, only="HU-99")
+
+
+class TestResolvedorCompartido:
+    """`is_sealed` y `resolve_one` (D49, HU-21) sin cambiar la auditoría."""
+
+    def test_is_sealed_en_reporte_recien_scaffoldeado_es_false(
+        self, repo: Path
+    ) -> None:
+        _hu(repo, "HU-01")
+        report = audit.run_audit(repo)
+        text = report.read_text(encoding="utf-8")
+        assert audit.has_worklist(text)
+        assert not audit.is_sealed(report)
+
+    def test_is_sealed_con_un_solo_veredicto_es_true(self, repo: Path) -> None:
+        _hu(repo, "HU-01")
+        _hu(repo, "HU-02")
+        report = audit.run_audit(repo)
+        text = report.read_text(encoding="utf-8").replace(
+            "| HU-01 | — | — |", "| HU-01 | cumple | — |"
+        )
+        report.write_text(text, encoding="utf-8")
+        assert audit.parse_verdicts(text) == {"HU-01": "cumple"}
+        assert audit.is_sealed(report)
+
+    def test_is_sealed_es_por_archivo_y_no_cambia_sealed_audit(
+        self, repo: Path
+    ) -> None:
+        previo = _seal(repo, {"HU-01": "cumple"}, date="2026-09-27")
+        _seal(repo, {"HU-01": "cumple"}, date="2026-10-02")
+        andamio = repo / AU / "audit_2026-10-05.md"
+        andamio.write_text(
+            "# Andamio más nuevo\n\n| HU | Veredicto | Evidencia |\n"
+            "| --- | --- | --- |\n| HU-01 | — | — |\n",
+            encoding="utf-8",
+        )
+        prosa = repo / AU / "audit_2026-10-06.md"
+        prosa.write_text("# Sin worklist\n- HU-01: cumple\n", encoding="utf-8")
+
+        # `sealed_audit` sigue devolviendo SOLO el último sellado; `is_sealed`
+        # aplicado a un archivo previo también da True.
+        assert audit.is_sealed(previo)
+        assert audit.is_sealed(repo / AU / "audit_2026-10-02.md")
+        assert not audit.is_sealed(andamio)
+        assert not audit.is_sealed(prosa)
+        last = audit.last_audit(repo)
+        sealed = audit.sealed_audit(repo)
+        assert last is not None and last.name == "audit_2026-10-06.md"
+        assert sealed is not None and sealed.name == "audit_2026-10-02.md"
+
+    def test_cited_paths_conserva_paridad_con_staging(self, repo: Path) -> None:
+        done = repo / "inbox" / "_done"
+        done.mkdir(parents=True, exist_ok=True)
+        (done / "existente.md").write_text("# Archivado\n", encoding="utf-8")
+        readme = _hu(repo, "HU-01")
+        _cite(
+            repo,
+            readme,
+            "inbox/_done/existente.md",
+            "inbox/_done/falta.md",
+            "inbox/falta_en_raiz.md",
+        )
+        resolved, dead, ambiguous = audit.cited_paths(repo, repo / readme)
+        # En auditoría, un archivo de `inbox/` que existe es dependencia
+        # resuelta y uno ausente es cita muerta (aunque `resolve_one` diga
+        # `staging` en ambos casos para el check de docs).
+        assert resolved == (Path("inbox/_done/existente.md"),)
+        assert dead == ("inbox/_done/falta.md", "inbox/falta_en_raiz.md")
+        assert ambiguous == ()
+
+    def test_resolve_one_staging_en_clon_sin_inbox_y_excepciones(
+        self, cwd_project: Path
+    ) -> None:
+        shutil.rmtree(cwd_project / "inbox", ignore_errors=True)
+        assert audit.resolve_one(
+            cwd_project, "inbox/_done/ausente.md"
+        ) == ("staging", Path("inbox/_done/ausente.md"))
+        assert audit.resolve_one(
+            cwd_project,
+            "../../inbox/_done/ausente.md",
+            relative_to=Path("docs/03_process"),
+        ) == ("staging", Path("inbox/_done/ausente.md"))
+
+        # La carpeta sin archivo, un directorio y `.gitignore` no son staging.
+        (cwd_project / "inbox").mkdir()
+        status, _ = audit.resolve_one(
+            cwd_project, "../inbox/", relative_to=Path("docs")
+        )
+        assert status == "resolved"  # la carpeta existe, no es archivo
+        (cwd_project / "inbox" / ".gitignore").write_text("*\n", encoding="utf-8")
+        assert audit.resolve_one(
+            cwd_project, "inbox/.gitignore"
+        ) == ("resolved", Path("inbox/.gitignore"))
+
+    def test_resolve_one_relativo_sin_citation_roots_y_sin_escape(
+        self, cwd_project: Path
+    ) -> None:
+        (cwd_project / "docs" / "guia.md").write_text("# Guía\n", encoding="utf-8")
+        # Por backtick resuelve con CITATION_ROOTS (`docs/`); como link
+        # relativo al directorio del documento no consulta CITATION_ROOTS.
+        assert audit.resolve_one(cwd_project, "guia.md") == (
+            "resolved",
+            Path("docs/guia.md"),
+        )
+        assert audit.resolve_one(
+            cwd_project, "guia.md", relative_to=Path("docs/03_process")
+        ) == ("dead", Path("docs/03_process/guia.md"))
+        status, candidate = audit.resolve_one(
+            cwd_project, "../../../fuera.md", relative_to=Path("docs/03_process")
+        )
+        assert status == "dead"
+        assert candidate.parts[0] == ".."
+
+    def test_resolve_one_ambiguo_no_elige_al_azar(self, cwd_project: Path) -> None:
+        (cwd_project / "dup.md").write_text("raíz\n", encoding="utf-8")
+        (cwd_project / "docs" / "dup.md").write_text("docs\n", encoding="utf-8")
+        status, _ = audit.resolve_one(cwd_project, "dup.md")
+        assert status == "ambiguous"
+        assert audit.resolve_one(
+            cwd_project, "dup.md", relative_to=Path("docs")
+        ) == ("resolved", Path("docs/dup.md"))
